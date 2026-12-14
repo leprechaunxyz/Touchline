@@ -26,7 +26,7 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Keep `demoMode: true` until all above pass.
 
 ## D. Testnet and mainnet
-- [ ] Deploy and initialize on Onyx using the intended admin wallet.
+- [ ] Deploy on Onyx using the intended admin wallet and verify the realm captured that deployer as admin.
 - [ ] Seed and independently verify every player record and price.
 - [ ] Configure a separate results publisher wallet.
 - [ ] Complete a full lifecycle: squad submission → lock → stats → finalize → leaderboard.
