@@ -91,3 +91,11 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Added tests for successful lock gating, squad closure after lock, finalized score aggregation and leaderboard output.
 - Gno v1.8.1 CI run #31 passed format, lint and the expanded 32-test realm suite. Frontend static workflow run #101 passed as well.
 - The tests cover deterministic lifecycle logic; local devnet/Onyx transaction rehearsal and live wallet/RPC integration remain outstanding.
+
+## 2026-12-14 — Full local devnet lifecycle verified
+- Added `scripts/devnet-smoke.sh` to CI. It creates an ephemeral local test key (mnemonic output suppressed), starts `gnodev`, deploys the realm with that key as deployer/admin, and drives actual wallet-signed `gnokey` transactions.
+- Successful lifecycle: deploy → seed 11 players → set publisher → submit squad → lock → submit all 11 raw-stat records → finalize → query leaderboard.
+- Expected rejections verified on the local chain: duplicate squad submission, catalogue mutation after first squad, finalization before stats, and duplicate player-stat submission.
+- Final query verified matchweek status `FINALIZED` and leaderboard `1|<local-admin>|63`; manager squad query returned all 11 IDs and score 63.
+- Gno v1.8.1 run #42 passed formatter, lint, all 32 realm tests and the local devnet lifecycle step. Frontend static run #112 passed.
+- This is real transaction execution on an ephemeral local Gno node, not a public-chain deployment. Onyx, live Adena/RPC and mainnet remain outstanding.
