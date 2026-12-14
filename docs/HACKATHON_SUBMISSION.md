@@ -18,6 +18,10 @@ The realm owns admin and publisher permissions, player catalogue and freeze poin
 ## Trust model
 The authorised results publisher is trusted to report real-world football statistics. Gno enforces bounds, permissions and scoring arithmetic but cannot independently prove that a reported goal, assist, clean sheet or card occurred.
 
+## Current preview status
+
+The frontend preview is deployed at [Touchline](https://touchline-leprechaunxyz-3113.vercel.app/). It currently runs with `demoMode: true`; the realm is not yet deployed to Onyx or mainnet, and the wallet-signed live competition flow remains a release gate. Do not present the preview as a live on-chain competition until the deployment and wallet rehearsal are complete.
+
 ## Demo walkthrough
 1. Deploy the realm from the intended admin wallet; `init(cur realm)` records the deployer as admin.
 2. Open the separate operator console and connect the deployer wallet.
