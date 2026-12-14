@@ -1,0 +1,27 @@
+name: Gno contract checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install official Gno toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh
+          echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
+      - name: Verify toolchain
+        run: gno version
+      - name: Format check
+        run: |
+          cd realm
+          gno fmt ./...
+          cd ..
+          git diff --exit-code -- realm
+      - name: Lint
+        run: cd realm && gno lint ./...
+      - name: Realm tests
+        run: cd realm && gno test ./...
