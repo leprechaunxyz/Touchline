@@ -23,7 +23,7 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Confirm RPC ABCI query response envelope and qeval_json Amino payload against the target network.
 - [x] Verify qeval expressions against the local deployed realm.
 - [ ] Verify all qeval expressions against the target public realm.
-- [ ] Confirm wallet address is passed to the manager-squad query in the format accepted by Gno.
+- [x] Confirm wallet address is cast to Gno `address` for manager-squad query on local RPC.
 - [ ] Test wallet rejection, RPC failure, malformed response and no-squad states.
 - [ ] Keep `demoMode: true` until all above pass.
 
