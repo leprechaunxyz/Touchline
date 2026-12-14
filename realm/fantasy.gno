@@ -76,15 +76,22 @@ func validCatalogueField(value string) bool {
 	return value != "" && !strings.Contains(value, "|") && !strings.Contains(value, ";") && !strings.Contains(value, "\n") && !strings.Contains(value, "\r")
 }
 
+func canAdmin(caller address, directUserCall bool) bool {
+	return directUserCall && admin != "" && caller == admin
+}
+
+func canPublish(caller address, directUserCall bool) bool {
+	return directUserCall && (caller == admin || caller == resultsPublisher)
+}
+
 func assertAdmin(cur realm) {
-	if !cur.Previous().IsUserCall() { panic("admin action must be called directly by a wallet") }
-	if admin == "" || cur.Previous().Address() != admin { panic("admin only") }
+	previous := cur.Previous()
+	if !canAdmin(previous.Address(), previous.IsUserCall()) { panic("admin only; direct wallet call required") }
 }
 
 func assertPublisher(cur realm) {
-	if !cur.Previous().IsUserCall() { panic("publisher action must be called directly by a wallet") }
-	caller := cur.Previous().Address()
-	if caller != admin && caller != resultsPublisher { panic("results publisher only") }
+	previous := cur.Previous()
+	if !canPublish(previous.Address(), previous.IsUserCall()) { panic("publisher only; direct wallet call required") }
 }
 
 func SetResultsPublisher(cur realm, publisher address) {
