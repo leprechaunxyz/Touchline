@@ -1,0 +1,76 @@
+# Touchline — Fantasy Football on Gno.land
+
+Touchline is a single-matchweek fantasy football competition prototype. Managers build an XI under a fixed budget; the Gno realm validates and records squads, accepts authorised match statistics, computes fantasy points deterministically, and stores final standings.
+
+## What is implemented
+
+- Stateful Gno realm with first-caller admin initialization.
+- Admin-managed player catalogue; catalogue freezes after the first squad submission.
+- One immutable squad per wallet: exactly 11 players, 100.0-credit cap, 1 GK, 3–5 DEF, 2–5 MID, 1–3 FWD.
+- Configurable results publisher and matchweek lock lifecycle.
+- Publisher submits bounded raw match statistics; the realm computes fantasy points from the scoring table below.
+- Finalization is blocked until every player selected by every submitted squad has a statistics record.
+- Final squad totals are persisted in the realm; leaderboard rows sort by score descending, with earlier squad submission breaking ties.
+- Responsive frontend with player filtering/search, budget and formation validation, pitch view, full scoring-rules view, Adena wallet connection, signed squad submission and realm-backed reads (mock-tested).
+
+## Current status — important
+
+This is a source prototype, **not yet a verified or deployed dApp**. The official Gno toolchain was unavailable in the authoring environment. Gno formatting, linting, compilation, realm tests, local devnet behavior and mainnet deployment remain unverified. Wallet and RPC integration have only been exercised with mocks; no real chain transaction has been sent.
+
+The 24-player seed pool in `web/player-pool-2026-27.json` is a fixed snapshot, not a live feed or complete FPL catalogue. Recheck it before choosing a matchweek. `web/config.js` deliberately keeps `demoMode: true` and a placeholder realm path, so live submission is disabled until the realm is tested and deployed.
+
+## Fantasy scoring
+
+| Event | Points |
+|---|---:|
+| Appearance, 1–59 minutes | +1 |
+| Appearance, 60+ minutes | +2 |
+| Goal — GK/DEF | +6 |
+| Goal — MID | +5 |
+| Goal — FWD | +4 |
+| Assist | +3 |
+| Clean sheet (60+ minutes) — GK/DEF | +4 |
+| Clean sheet (60+ minutes) — MID | +1 |
+| Goalkeeper saves | +1 per 3 saves |
+| Yellow card | −1 |
+| Red card | −3 |
+| Own goal | −2 |
+| Minimum player score | 0 |
+
+The designated results publisher is trusted for real-world match statistics. The realm enforces input bounds and scoring arithmetic but cannot independently verify match events.
+
+## Run the frontend
+
+From `web/`, run `python3 -m http.server 8080` and open `http://localhost:8080`. No package installation is required.
+
+## Gno realm
+
+`realm/fantasy.gno` contains the realm. `realm/gnomod.toml` currently uses the local/demo path `gno.land/r/demo/fantasy`; replace it with the deployer's address-based namespace before deployment.
+
+## Local validation
+
+Install the official Gno toolchain using the [getting started guide](https://docs.gno.land/builders/getting-started/). From `realm/`, run:
+
+```sh
+gno fmt ./...
+gno lint ./...
+gno test ./...
+gnodev .
+```
+
+The source includes roster, scoring, statistics and leaderboard tests, but they have not been executed with the official toolchain.
+
+## Mainnet release gates
+
+- Run official formatter, linter and tests; resolve all compile/API errors.
+- Exercise admin, publisher and manager transactions on local devnet and Onyx testnet.
+- Verify Adena and RPC integration against a deployed realm.
+- Seed and verify the selected matchweek player catalogue.
+- Deploy to Gno mainnet (`gnoland-1`) with the intended funded deployer wallet.
+- Record realm URL, deployment transaction, source commit and demo video.
+
+Mainnet RPC: `https://rpc.gno.land:443`; gnoweb: `https://gno.land`. Testnet Onyx: `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443`.
+
+## Trust and security model
+
+Gno enforces roster constraints, direct-wallet caller checks, admin/publisher permissions, matchweek lifecycle, bounded statistics, deterministic scoring and persistent score records. It does not prove that publisher-supplied match statistics are true. The publisher address and trust assumption must be disclosed. Admin initialization is first-caller-wins; deploy with the intended admin wallet.
