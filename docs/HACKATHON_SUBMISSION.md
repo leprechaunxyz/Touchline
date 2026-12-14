@@ -20,7 +20,7 @@ The authorised results publisher is trusted to report real-world football statis
 
 ## Current preview status
 
-The manager/operator frontend is deployed on Vercel at [Touchline](https://touchline-leprechaunxyz-3113.vercel.app/), but the team account's SSO protection currently prevents anonymous judge access. A public GitHub Pages workflow is prepared; the repository owner must enable Pages with source set to GitHub Actions before publication. The Onyx deployment helper is committed at `web/deploy.html` and can be run locally. The app remains in `demoMode: true`; the realm is not yet deployed to Onyx or mainnet, and the wallet-signed live competition flow remains a release gate. Do not present this preview as a live on-chain competition until the deployment and wallet rehearsal are complete.
+The public manager/operator frontend is deployed at [Touchline on GitHub Pages](https://leprechaunxyz.github.io/Touchline/). The Onyx deployment helper is also published at [Deploy realm](https://leprechaunxyz.github.io/Touchline/deploy.html). The Vercel preview remains SSO-protected. The app remains in `demoMode: true`; the realm is not yet deployed to Onyx or mainnet, and the wallet-signed live competition flow remains a release gate. Do not present this preview as a live on-chain competition until the deployment and wallet rehearsal are complete.
 
 ## Demo walkthrough
 1. Deploy the realm from the intended admin wallet; `init(cur realm)` records the deployer as admin.
