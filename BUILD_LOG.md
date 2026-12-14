@@ -3,7 +3,7 @@
 ## 2026-12-14 — Initial build and contract
 - Fresh fantasy football manager MVP; no reuse of Verse8 implementation.
 - Scope: one competition, one matchweek, 11-player XI, 100.0-credit budget, 1 GK / 3–5 DEF / 2–5 MID / 1–3 FWD.
-- Implemented stateful Gno realm, first-caller admin, admin-managed catalogue, immutable squad submission, publisher permissions, matchweek lock, raw-stat validation, deterministic fantasy scoring and finalized leaderboard.
+- Implemented stateful Gno realm, deployer-captured admin (replaced the initial first-caller prototype), admin-managed catalogue, immutable squad submission, publisher permissions, matchweek lock, raw-stat validation, deterministic fantasy scoring and finalized leaderboard.
 - Added Gno tests for squad validation, scoring, stats bounds and leaderboard ordering. Tests are source-only and have not been executed with official Gno toolchain.
 
 ## 2026-12-14 — Frontend prototype
@@ -13,9 +13,11 @@
 - Added primitive string realm query helpers for player catalogue, matchweek state and manager squad.
 - Mocked wallet/RPC browser tests passed in the authoring environment. This does not prove real Adena extension compatibility, live RPC response shape or a successful on-chain transaction.
 
-## Release gates — NOT YET COMPLETE
-- [ ] Official Gno formatter/linter/compiler/test suite.
-- [ ] Local devnet lifecycle and authorization tests.
+## Release gates — current status
+- [x] Official Gno v1.8.1 formatter and linter.
+- [x] Official Gno v1.8.1 realm test suite (25 tests).
+- [x] Frontend JavaScript, seed-data and HTML static checks.
+- [ ] Local devnet lifecycle and multi-identity authorization tests.
 - [ ] Onyx testnet rehearsal.
 - [ ] Real Adena extension and live RPC integration.
 - [ ] Mainnet deployment to gnoland-1.
@@ -31,9 +33,9 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 
 ## 2026-12-14 — CI baseline and RPC error handling
 - Added a repeatable `npm run check` script for JavaScript syntax and player-catalogue schema/integrity checks.
-- Added a GitHub Actions workflow for the frontend checks. The workflow file is committed, but no completed Actions run is visible yet; CI is not claimed as passing.
+- Added a GitHub Actions workflow for frontend checks; the frontend static-check step subsequently passed in run #71.
 - Updated the RPC adapter to inspect `response.ResponseBase.Error` as well as top-level JSON-RPC errors. Gno documentation confirms ABCI application errors can arrive inside HTTP 200 responses.
-- No Gno toolchain or live RPC execution is available in this environment. All on-chain release gates remain open.
+- The authoring container still lacks the Gno toolchain and cannot reach live RPC endpoints. The official Gno toolchain is installed and run in GitHub Actions; live-chain release gates remain open.
 
 
 ## 2026-12-14 — Deployment identity, query correctness and catalogue hardening
