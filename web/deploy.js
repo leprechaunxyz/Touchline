@@ -30,6 +30,8 @@ async function connectWallet(){
     if(connection?.code!==undefined&&connection.code!==0&&connection?.type!=="ALREADY_CONNECTED")throw new Error(connection?.message||"Adena connection was not approved");
     const account=await window.adena.GetAccount();
     if(account?.code!==0||account?.status!=="success")throw new Error(account?.message||"Adena account lookup failed");
+    const activeChain=account?.data?.chainId;
+    if(activeChain!==CHAIN)throw new Error("Adena is connected to "+(activeChain||"an unknown network")+". Switch Adena to Gno mainnet (gnoland-1) and reconnect.");
     walletAddress=account?.data?.address;
     if(!walletAddress||!/^g1[0-9a-z]+$/.test(walletAddress))throw new Error("Adena did not return a valid Gno address");
     deploymentPath="gno.land/r/"+walletAddress+"/fantasy";
