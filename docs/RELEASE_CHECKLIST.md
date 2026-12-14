@@ -19,7 +19,9 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Verify gas and storage costs for catalogue seeding, submissions and finalization.
 
 ## C. Frontend integration
-- [ ] Confirm the Adena API method names, return envelopes and signed call shape against the current wallet version, including multi-message seeding and scalar stats entry.
+- [x] Verify `AddEstablish`, `GetAccount`, `DoContract`, `/vm.m_call`, `networkInfo` and multi-message request shapes against Adena's current official developer docs.
+- [x] Require Adena's executed-transaction response (`deliverTx`) before the UI reports a wallet action as successful; distinguish mempool-only broadcast responses.
+- [ ] Test the actual installed Adena extension: connect, account response, network switch, rejected signature, successful squad call, multi-message seed and scalar stats call.
 - [ ] Confirm RPC ABCI query response envelope and qeval_json Amino payload against the target network.
 - [x] Verify qeval expressions against the local deployed realm.
 - [ ] Verify all qeval expressions against the target public realm.
