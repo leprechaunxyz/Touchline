@@ -12,7 +12,7 @@ This runbook assumes the realm has passed local Gno tests and is deployed to the
 1. The realm's `init(cur realm)` captures `cur.Previous().Address()` as admin during package deployment. Deploy using the intended admin wallet and verify deployer-only authorization by successfully setting the publisher; confirm a different wallet is rejected.
 2. Call `AddPlayer` for each record in `web/player-pool-2026-27.json`, passing `price_units` as integer `price`.
 3. Verify player count and inspect every player through `PlayerIDAt(index)` and `GetPlayer(id)` in catalogue insertion order.
-4. Call `SetResultsPublisher` with the publisher wallet address.
+4. Call `SetResultsPublisher` with a valid bech32 address belonging to the designated publisher wallet. The realm rejects malformed addresses.
 5. Verify selected matchweek and prices before opening submissions.
 
 ## 3. Collect squads
