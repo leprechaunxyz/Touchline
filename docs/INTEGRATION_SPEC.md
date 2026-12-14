@@ -30,6 +30,7 @@ All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at
 |---|---|
 | `PlayerCountSummary()` | decimal player count |
 | `GetMatchweekStatus()` | `OPEN`, `LOCKED`, or `FINALIZED` |
+| `PlayerIDAt(index)` | decimal player ID as a string, in catalogue insertion order |
 | `GetPlayerSummary(id)` | `id|name|club|position|priceUnits|points` |
 | `GetManagerSquadSummary("g1...")` | comma-separated IDs, then `|`, then score; `NONE` if absent |
 | `GetLeaderboardSummary()` | semicolon-separated `rank|manager|score` rows; finalization required |
