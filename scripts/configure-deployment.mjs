@@ -30,6 +30,14 @@ if (mode === "activate") config = config.replace(/demoMode:\s*(true|false)/, "de
 else config = config.replace(/demoMode:\s*(true|false)/, "demoMode: true");
 fs.writeFileSync(configPath, config);
 
+for (const page of ["index.html", "operator.html"]) {
+  const pagePath = path.join(root, "web", page);
+  let html = fs.readFileSync(pagePath, "utf8");
+  html = html.replace(/<meta name="gnoconnect:rpc" content="[^"]*">/, '<meta name="gnoconnect:rpc" content="' + networkConfig.rpcUrl + '">');
+  html = html.replace(/<meta name="gnoconnect:chainid" content="[^"]*">/, '<meta name="gnoconnect:chainid" content="' + networkConfig.chainId + '">');
+  fs.writeFileSync(pagePath, html);
+}
+
 console.log("Touchline deployment configured:");
 console.log("  Network: " + network + " (" + networkConfig.chainId + ")");
 console.log("  Realm:   " + modulePath);
