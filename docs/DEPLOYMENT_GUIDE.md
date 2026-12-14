@@ -14,7 +14,7 @@ Never share a seed phrase or private key. A public `g1...` address is safe to sh
 
 ## Browser-assisted Onyx deployment
 
-The live frontend includes a wallet-based deployment helper at [Touchline deployer](https://touchline-leprechaunxyz-3113.vercel.app/deploy.html). It bundles the current verified realm source, connects to Adena, derives the address-based package path from the connected wallet, requests an Onyx network switch if needed, submits the `/vm.m_addpkg` transaction and verifies that the deployed realm reports the same wallet as admin and starts in `OPEN` state.
+The repository includes a wallet-based deployment helper at `web/deploy.html`. Until the latest frontend bundle is published to a public host, run `python3 -m http.server 8080 --directory web` from the repository root and open `http://localhost:8080/deploy.html`. It bundles the current verified realm source, connects to Adena, derives the address-based package path from the connected wallet, requests an Onyx network switch if needed, submits the `/vm.m_addpkg` transaction and verifies that the deployed realm reports the same wallet as admin and starts in `OPEN` state.
 
 1. Open the deployer page and connect the wallet intended to own Touchline.
 2. Confirm the derived `gno.land/r/<wallet-address>/fantasy` path.
