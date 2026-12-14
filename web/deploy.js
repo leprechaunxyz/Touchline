@@ -61,6 +61,7 @@ async function connectWallet(){
 function assertExecuted(result){
   if(result?.code!==0||result?.status!=="success")throw new Error(result?.message||"Adena transaction failed");
   if(result?.type==="TRANSACTION_BROADCAST_SUCCESS"||!result?.data?.deliverTx){
+    deploymentSubmitted=true;updateDeployButton();
     const hash=result?.data?.hash?" Tx: "+result.data.hash:"";
     throw new Error("Adena broadcast the deployment, but execution is not confirmed. Check the transaction before retrying."+hash);
   }
