@@ -53,7 +53,8 @@ The frontend reads the module result from `result.response.ResponseBase.Data` an
 - [x] Official Gno v1.8.1 format check, lint and all 32 realm tests pass in GitHub Actions.
 - [ ] Live Adena extension verification.
 - [x] Local RPC envelope and qeval argument verification.
-- [ ] Public RPC/CORS and target-network query verification.
+- [x] Public mainnet/Onyx RPC status, chain IDs and CORS preflight.
+- [ ] Public-network qeval_json and deployed-realm query verification.
 - [x] Local gnodev transaction lifecycle (deploy, seed, set publisher, submit, lock, stats, finalize, leaderboard; negative duplicate/freeze/missing-stats cases).
 - [ ] Onyx testnet lifecycle and authorization rehearsal.
 - [ ] Mainnet realm deployment and real end-to-end transaction.
