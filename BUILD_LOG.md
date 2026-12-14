@@ -47,3 +47,8 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - These are source changes reviewed against current documentation. Official Gno compilation/tests and live RPC/Adena execution remain unverified.
 
 - Follow-up security correction: removed ineffective `cur.IsCurrent()` checks from admin/publisher guards. Current Gno interrealm guidance says the function's own `cur` is always current; direct-wallet restrictions are enforced using `cur.Previous().IsUserCall()` and identity is derived from `cur.Previous().Address()`.
+
+- Added a separate operator console at `web/operator.html` for deployer/admin and results-publisher workflows: batched player seeding, publisher configuration, matchweek lock, one-time raw-stat entry and finalization.
+- Added scalar `SetPlayerStatsRaw` and read-only operator summaries so the browser can submit stats without serializing a Gno struct argument.
+- Operator UI checks the on-chain admin/publisher addresses and manager count before enabling privileged controls; the realm remains the final authorization boundary.
+- Operator console is disabled while `demoMode: true`. It has not been run against a live Adena wallet or deployed realm.
