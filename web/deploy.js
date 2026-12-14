@@ -35,7 +35,12 @@ async function connectWallet(){
     deploymentPath="gno.land/r/"+walletAddress+"/fantasy";
     $("#walletAddress").textContent=walletAddress;
     $("#realmPath").textContent=deploymentPath;
-    setStatus("Connected to the intended deployer wallet. Checking Gno mainnet for an existing realm…");
+    const networkResponse=await fetch(RPC+"/status");
+    if(!networkResponse.ok)throw new Error("Could not reach Gno mainnet RPC");
+    const networkBody=await networkResponse.json();
+    const networkId=networkBody?.result?.node_info?.network;
+    if(networkId!==CHAIN)throw new Error("RPC network mismatch. Expected "+CHAIN+", received "+(networkId||"unknown"));
+    setStatus("Connected to the intended deployer wallet on gnoland-1. Checking for an existing realm…");
     try{
       const [existingAdmin,existingStatus]=await Promise.all([
         queryRealm(deploymentPath+".GetAdminSummary()"),
@@ -76,7 +81,7 @@ async function deployRealm(){
     const result=assertExecuted(await window.adena.DoContract({
       messages:[{type:"/vm.m_addpkg",value:{
         creator:walletAddress,
-        deposit:"1ugnot",
+        max_deposit:"",
         package:{name:window.TOUCHLINE_DEPLOY_PACKAGE.name,path:deploymentPath,files:window.TOUCHLINE_DEPLOY_PACKAGE.files}
       }}],
       memo:"Touchline Gno mainnet realm deployment",
