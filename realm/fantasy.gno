@@ -187,6 +187,19 @@ func SetPlayerStats(cur realm, playerID int, stats MatchStats) {
 	playerStatsSet[playerID] = true
 }
 
+func SetPlayerStatsRaw(cur realm, playerID int, minutes int, goals int, assists int, cleanSheets int, saves int, yellowCards int, redCards int, ownGoals int) {
+	SetPlayerStats(cur, playerID, MatchStats{
+		Minutes:minutes,
+		Goals:goals,
+		Assists:assists,
+		CleanSheets:cleanSheets,
+		Saves:saves,
+		YellowCards:yellowCards,
+		RedCards:redCards,
+		OwnGoals:ownGoals,
+	})
+}
+
 func FinalizeMatchweek(cur realm) {
 	assertPublisher(cur)
 	if !matchweekLocked || matchweekFinalized { panic("matchweek is not ready to finalize") }
