@@ -33,3 +33,6 @@ jobs:
         run: cd realm && gno test ./...
       - name: Local devnet lifecycle
         run: bash scripts/devnet-smoke.sh
+      - name: Inspect mainnet RPC CORS (informational)
+        continue-on-error: true
+        run: node scripts/public-rpc-smoke.mjs
