@@ -14,13 +14,12 @@ Never share a seed phrase or private key. A public `g1...` address is safe to sh
 
 ## Public frontend preview
 
-The Vercel project currently applies the team's SSO protection, so its preview is not an anonymous public demo. A GitHub Pages workflow is prepared in `.github/workflows/pages.yml`, but GitHub reports that Pages has not been enabled for this repository yet.
+The public static frontend is deployed at [Touchline on GitHub Pages](https://leprechaunxyz.github.io/Touchline/). The manager app, operator console and deploy helper are published from the repository's `web/` directory. The Vercel preview remains protected by team SSO.
 
-To enable the public static preview, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then run the **Deploy public GitHub Pages preview** workflow from the Actions tab (the workflow is currently manual-only until Pages is enabled). Once the first deployment succeeds, the workflow can be switched back to deploy automatically on pushes to `main`.
-
+The `.github/workflows/pages.yml` workflow validates the frontend and deployment bundle, uploads `web/`, and publishes automatically on pushes to `main`.
 ## Browser-assisted Onyx deployment
 
-The repository includes a wallet-based deployment helper at `web/deploy.html`. Until the latest frontend bundle is published to a public host, run `python3 -m http.server 8080 --directory web` from the repository root and open `http://localhost:8080/deploy.html`. It bundles the current verified realm source, connects to Adena, derives the address-based package path from the connected wallet, requests an Onyx network switch if needed, submits the `/vm.m_addpkg` transaction and verifies that the deployed realm reports the same wallet as admin and starts in `OPEN` state.
+The repository includes a wallet-based deployment helper at `web/deploy.html`. The helper is published at [Touchline deployer](https://leprechaunxyz.github.io/Touchline/deploy.html). For local development, run `python3 -m http.server 8080 --directory web` from the repository root and open `http://localhost:8080/deploy.html`. It bundles the current verified realm source, connects to Adena, derives the address-based package path from the connected wallet, requests an Onyx network switch if needed, submits the `/vm.m_addpkg` transaction and verifies that the deployed realm reports the same wallet as admin and starts in `OPEN` state.
 
 1. Open the deployer page and connect the wallet intended to own Touchline.
 2. Confirm the derived `gno.land/r/<wallet-address>/fantasy` path.
