@@ -111,13 +111,17 @@ func AddPlayer(cur realm, id int, name string, club string, position Position, p
 	playerOrder = append(playerOrder, id)
 }
 
-func LockMatchweek(cur realm) {
-	assertAdmin(cur)
+func lockMatchweek() {
 	if matchweekLocked || matchweekFinalized { panic("matchweek already locked") }
 	if len(managerOrder) == 0 { panic("at least one squad must be submitted before lock") }
 	if resultsPublisher == "" { panic("results publisher must be configured before lock") }
 	if len(players) < squadSize { panic("not enough players registered") }
 	matchweekLocked = true
+}
+
+func LockMatchweek(cur realm) {
+	assertAdmin(cur)
+	lockMatchweek()
 }
 
 func validateSquad(playerIDs []int) (int, string) {
@@ -212,8 +216,7 @@ func SetPlayerStatsRaw(cur realm, playerID int, minutes int, goals int, assists 
 	})
 }
 
-func FinalizeMatchweek(cur realm) {
-	assertPublisher(cur)
+func finalizeMatchweek() {
 	if !matchweekLocked || matchweekFinalized { panic("matchweek is not ready to finalize") }
 	for _, manager := range managerOrder {
 		squad := squads[manager]
@@ -224,6 +227,11 @@ func FinalizeMatchweek(cur realm) {
 		squads[manager] = squad
 	}
 	matchweekFinalized = true
+}
+
+func FinalizeMatchweek(cur realm) {
+	assertPublisher(cur)
+	finalizeMatchweek()
 }
 
 func GetPlayer(id int) Player {
