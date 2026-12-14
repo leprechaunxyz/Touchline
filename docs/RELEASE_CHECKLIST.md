@@ -7,6 +7,7 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Run `gno fmt ./...` and commit formatter changes.
 - [ ] Run `gno lint ./...`; resolve all findings.
 - [ ] Run `gno test ./...`; capture the complete output.
+- [ ] Confirm the Gno GitHub Actions workflow completes successfully on the release commit.
 - [ ] Confirm the module path and realm package path are correct.
 - [ ] Run frontend static checks: `npm run check`.
 
