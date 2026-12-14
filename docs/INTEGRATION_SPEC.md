@@ -54,6 +54,7 @@ The frontend reads the module result from `result.response.ResponseBase.Data` an
 - [ ] Local devnet lifecycle and deployed-realm behavior.
 - [ ] Live Adena extension verification.
 - [ ] Live RPC envelope and qeval argument verification.
+- [x] Local gnodev transaction lifecycle (deploy, seed, set publisher, submit, lock, stats, finalize, leaderboard; negative duplicate/freeze/missing-stats cases).
 - [ ] Onyx testnet lifecycle and authorization rehearsal.
 - [ ] Mainnet realm deployment and real end-to-end transaction.
 - [ ] Transaction explorer links and demo video.
