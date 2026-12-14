@@ -149,3 +149,21 @@ func TestPlayerStatsStatusSummary(cur realm, t *testing.T) {
 	playerStatsSet[17] = true
 	if GetPlayerStatsStatusSummary(17) != "SET" { t.Fatal("expected set status") }
 }
+
+func TestPlayerCatalogueSummaryPreservesInsertionOrder(cur realm, t *testing.T) {
+	resetTestState()
+	players[8] = Player{ID:8,Name:"Forward One",Club:"Club A",Position:Forward,Price:100}
+	players[2] = Player{ID:2,Name:"Keeper One",Club:"Club B",Position:Goalkeeper,Price:90}
+	playerOrder = []int{8, 2}
+	want := "8|Forward One|Club A|FWD|100|0;2|Keeper One|Club B|GK|90|0"
+	if GetPlayerCatalogueSummary() != want { t.Fatalf("unexpected catalogue summary: %s", GetPlayerCatalogueSummary()) }
+}
+
+func TestRecordPlayerStatsCalculatesAndStoresPoints(cur realm, t *testing.T) {
+	resetTestState()
+	matchweekLocked = true
+	players[9] = Player{ID:9,Name:"Forward",Club:"Club",Position:Forward,Price:100}
+	recordPlayerStats(9, MatchStats{Minutes:90,Goals:1,Assists:1})
+	if players[9].Points != 9 { t.Fatalf("expected 9 points, got %d", players[9].Points) }
+	if GetPlayerStatsStatusSummary(9) != "SET" { t.Fatal("expected stats status SET") }
+}
