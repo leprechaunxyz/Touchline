@@ -16,7 +16,7 @@ Touchline is a single-matchweek fantasy football competition prototype. Managers
 
 ## Current status — important
 
-This is a source prototype, **not yet a deployed dApp**. Official Gno v1.8.1 formatting, linting and all 32 realm tests pass in GitHub Actions. Frontend JavaScript and static data/HTML checks also pass in CI. Local devnet lifecycle, live Adena/RPC behavior and mainnet deployment remain unverified; no real chain transaction has been sent.
+This is a source prototype, **not yet a deployed dApp**. Official Gno v1.8.1 formatting, linting and all 32 realm tests pass in GitHub Actions. Frontend JavaScript and static data/HTML checks also pass in CI. A full local devnet transaction lifecycle now passes in CI. Live Adena/RPC behavior, Onyx rehearsal and mainnet deployment remain unverified; no public-chain transaction has been sent.
 
 The 24-player seed pool in `web/player-pool-2026-27.json` is a fixed snapshot, not a live feed or complete FPL catalogue. Recheck it before choosing a matchweek. `web/config.js` deliberately keeps `demoMode: true` and a placeholder realm path, so live submission is disabled until the realm is tested and deployed.
 
@@ -56,7 +56,7 @@ Run the repeatable frontend and seed-data checks from the repository root:
 npm run check
 ```
 
-GitHub Actions runs frontend/static checks and a separate official Gno workflow that installs the Gno toolchain, checks formatting, lints and runs realm tests on pushes and pull requests. A workflow being configured is not evidence that its latest run passed; inspect the Actions checks before release.
+GitHub Actions runs frontend/static checks plus official Gno formatting, lint, 32 realm tests and a local devnet lifecycle smoke test. The latest source run passed; Onyx and mainnet remain separate release gates.
 
 
 Install the official Gno toolchain using the [getting started guide](https://docs.gno.land/builders/getting-started/). From `realm/`, run:
@@ -73,7 +73,8 @@ The source includes 32 roster, scoring, statistics, catalogue, publisher-address
 ## Mainnet release gates
 
 - Run official formatter, linter and tests; resolve all compile/API errors.
-- Exercise admin, publisher and manager transactions on local devnet and Onyx testnet.
+- [x] Exercise admin, publisher and manager transactions on local devnet (CI smoke test).
+- [ ] Rehearse the same lifecycle on Onyx testnet.
 - Verify Adena and RPC integration against a deployed realm.
 - Seed and verify the selected matchweek player catalogue.
 - Deploy to Gno mainnet (`gnoland-1`) with the intended funded deployer wallet.
