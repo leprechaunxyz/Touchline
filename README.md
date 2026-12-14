@@ -4,7 +4,7 @@ Touchline is a single-matchweek fantasy football competition prototype. Managers
 
 ## What is implemented
 
-- Stateful Gno realm with first-caller admin initialization.
+- Stateful Gno realm with first-caller admin initialization (deployment-critical front-running risk; see release checklist).
 - Admin-managed player catalogue; catalogue freezes after the first squad submission.
 - One immutable squad per wallet: exactly 11 players, 100.0-credit cap, 1 GK, 3–5 DEF, 2–5 MID, 1–3 FWD.
 - Configurable results publisher and matchweek lock lifecycle.
@@ -48,6 +48,15 @@ From `web/`, run `python3 -m http.server 8080` and open `http://localhost:8080`.
 `realm/fantasy.gno` contains the realm. `realm/gnomod.toml` currently uses the local/demo path `gno.land/r/demo/fantasy`; replace it with the deployer's address-based namespace before deployment.
 
 ## Local validation
+
+Run the repeatable frontend and seed-data checks from the repository root:
+
+```sh
+npm run check
+```
+
+GitHub Actions runs the same checks on pushes and pull requests. This workflow does not compile or test Gno; those gates still require the official Gno toolchain.
+
 
 Install the official Gno toolchain using the [getting started guide](https://docs.gno.land/builders/getting-started/). From `realm/`, run:
 
