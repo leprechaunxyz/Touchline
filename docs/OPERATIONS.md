@@ -1,6 +1,6 @@
 # Touchline operator runbook
 
-This runbook assumes the realm has passed local Gno tests and is deployed to the intended network. It is not evidence that deployment has happened.
+This runbook assumes the realm has passed local Gno tests and is deployed to the intended network. It is not evidence that deployment has happened. The browser-based operator workflow lives at `web/operator.html`.
 
 ## 1. Confirm deployment
 - Confirm intended deployer wallet and its `g1...` address.
