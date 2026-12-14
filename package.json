@@ -4,6 +4,6 @@
   "version": "0.1.0",
   "description": "Touchline fantasy football frontend static checks",
   "scripts": {
-    "check": "node --check web/app.js && node --check web/operator.js && node --check web/config.js && node --check scripts/rpc-smoke.mjs && bash -n scripts/devnet-smoke.sh && node scripts/check-data.mjs"
+    "check": "node --check web/app.js && node --check web/operator.js && node --check web/config.js && node --check scripts/rpc-smoke.mjs && node --check scripts/public-rpc-smoke.mjs && bash -n scripts/devnet-smoke.sh && node scripts/check-data.mjs"
   }
 }
