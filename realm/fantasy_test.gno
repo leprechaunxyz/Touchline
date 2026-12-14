@@ -1,0 +1,104 @@
+package fantasy
+
+import "testing"
+
+func seedValidPlayers() {
+	players = make(map[int]Player)
+	matchweekLocked = false
+	matchweekFinalized = false
+	players[1] = Player{ID:1,Name:"Keeper",Club:"Club A",Position:Goalkeeper,Price:80}
+	players[2] = Player{ID:2,Name:"Defender 1",Club:"Club A",Position:Defender,Price:80}
+	players[3] = Player{ID:3,Name:"Defender 2",Club:"Club B",Position:Defender,Price:80}
+	players[4] = Player{ID:4,Name:"Defender 3",Club:"Club C",Position:Defender,Price:80}
+	players[5] = Player{ID:5,Name:"Midfielder 1",Club:"Club A",Position:Midfielder,Price:100}
+	players[6] = Player{ID:6,Name:"Midfielder 2",Club:"Club B",Position:Midfielder,Price:100}
+	players[7] = Player{ID:7,Name:"Midfielder 3",Club:"Club C",Position:Midfielder,Price:100}
+	players[8] = Player{ID:8,Name:"Midfielder 4",Club:"Club D",Position:Midfielder,Price:100}
+	players[9] = Player{ID:9,Name:"Forward 1",Club:"Club A",Position:Forward,Price:100}
+	players[10] = Player{ID:10,Name:"Forward 2",Club:"Club B",Position:Forward,Price:100}
+	players[11] = Player{ID:11,Name:"Forward 3",Club:"Club C",Position:Forward,Price:80}
+}
+
+func TestValidateSquadAcceptsValidFormation(cur realm,t *testing.T) {
+	seedValidPlayers()
+	budget,err:=validateSquad([]int{1,2,3,4,5,6,7,8,9,10,11})
+	if err!="" { t.Fatalf("expected valid squad, got %s",err) }
+	if budget!=1000 { t.Fatalf("expected budget 1000, got %d",budget) }
+}
+func TestValidateSquadRejectsDuplicatePlayer(cur realm,t *testing.T) {
+	seedValidPlayers()
+	_,err:=validateSquad([]int{1,2,3,4,5,6,7,8,9,10,10})
+	if err!="duplicate player" { t.Fatalf("expected duplicate error, got %s",err) }
+}
+func TestValidateSquadRejectsUnknownPlayer(cur realm,t *testing.T) {
+	seedValidPlayers()
+	_,err:=validateSquad([]int{1,2,3,4,5,6,7,8,9,10,99})
+	if err=="" { t.Fatal("expected unknown player error") }
+}
+func TestValidateSquadRejectsBudgetOverflow(cur realm,t *testing.T) {
+	seedValidPlayers()
+	player:=players[1]; player.Price=200; players[1]=player
+	budget,err:=validateSquad([]int{1,2,3,4,5,6,7,8,9,10,11})
+	if budget<=1000 || err!="squad exceeds 100-credit budget" { t.Fatalf("expected overflow, got %d %s",budget,err) }
+}
+func TestValidateSquadRejectsInvalidFormation(cur realm,t *testing.T) {
+	seedValidPlayers()
+	players[12]=Player{ID:12,Name:"Second Keeper",Club:"Club D",Position:Goalkeeper,Price:80}
+	_,err:=validateSquad([]int{1,2,3,4,5,6,7,8,9,10,12})
+	if err=="" { t.Fatal("expected invalid formation") }
+}
+func TestValidateSquadRejectsWrongRosterSize(cur realm,t *testing.T) {
+	seedValidPlayers()
+	_,err:=validateSquad([]int{1,2,3,4,5,6,7,8,9,10})
+	if err!="squad must contain exactly 11 players" { t.Fatalf("unexpected error: %s",err) }
+}
+func TestScoringForGoalkeeper(cur realm,t *testing.T) {
+	got:=calculatePoints(Goalkeeper,MatchStats{Minutes:90,CleanSheets:1,Saves:6,YellowCards:1})
+	if got!=7 { t.Fatalf("expected 7, got %d",got) }
+}
+func TestScoringForForward(cur realm,t *testing.T) {
+	got:=calculatePoints(Forward,MatchStats{Minutes:90,Goals:2,Assists:1,OwnGoals:1})
+	if got!=11 { t.Fatalf("expected 11, got %d",got) }
+}
+func TestScoringClampsNegativeScore(cur realm,t *testing.T) {
+	got:=calculatePoints(Midfielder,MatchStats{Minutes:10,YellowCards:2,RedCards:1,OwnGoals:3})
+	if got!=0 { t.Fatalf("expected zero floor, got %d",got) }
+}
+func TestLeaderboardOrdersByScoreThenSubmission(cur realm,t *testing.T) {
+	managerOrder=[]address{"g1alice","g1bob","g1carol"}
+	squads=make(map[address]Squad)
+	squads["g1alice"]=Squad{Manager:"g1alice",Score:42,Submitted:true}
+	squads["g1bob"]=Squad{Manager:"g1bob",Score:51,Submitted:true}
+	squads["g1carol"]=Squad{Manager:"g1carol",Score:42,Submitted:true}
+	matchweekFinalized=true
+	if GetLeaderboardSummary()!="1|g1bob|51;2|g1alice|42;3|g1carol|42" { t.Fatal("unexpected leaderboard summary") }
+}
+func TestValidateStatsRejectsOutOfRangeValues(cur realm,t *testing.T) {
+	if validateStats(Forward,MatchStats{Minutes:90,Goals:11})=="" { t.Fatal("expected bounds error") }
+}
+func TestValidateStatsAcceptsZeroAppearanceRecord(cur realm,t *testing.T) {
+	if validateStats(Forward,MatchStats{})!="" { t.Fatal("expected zero record to pass") }
+}
+func TestValidateStatsRejectsEventsWithoutAppearance(cur realm,t *testing.T) {
+	if validateStats(Forward,MatchStats{Goals:1})=="" { t.Fatal("expected no-appearance error") }
+}
+func TestValidateStatsRejectsCleanSheetUnder60Minutes(cur realm,t *testing.T) {
+	if validateStats(Defender,MatchStats{Minutes:59,CleanSheets:1})=="" { t.Fatal("expected clean sheet error") }
+}
+func TestValidateStatsRejectsOutfieldSaves(cur realm,t *testing.T) {
+	if validateStats(Midfielder,MatchStats{Minutes:90,Saves:3})=="" { t.Fatal("expected saves position error") }
+}
+func TestScoringForMidfielder(cur realm,t *testing.T) {
+	got:=calculatePoints(Midfielder,MatchStats{Minutes:90,Goals:1,Assists:1,CleanSheets:1})
+	if got!=11 { t.Fatalf("expected 11, got %d",got) }
+}
+func TestScoringForDefender(cur realm,t *testing.T) {
+	got:=calculatePoints(Defender,MatchStats{Minutes:60,Goals:1,CleanSheets:1,YellowCards:1})
+	if got!=11 { t.Fatalf("expected 11, got %d",got) }
+}
+func TestScoringShortAppearance(cur realm,t *testing.T) {
+	if calculatePoints(Forward,MatchStats{Minutes:59})!=1 { t.Fatal("expected one appearance point") }
+}
+func TestScoringGoalkeeperSaveRemainder(cur realm,t *testing.T) {
+	if calculatePoints(Goalkeeper,MatchStats{Minutes:90,Saves:8})!=4 { t.Fatal("expected 4 points") }
+}
