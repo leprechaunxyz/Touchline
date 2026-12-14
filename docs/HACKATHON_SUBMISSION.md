@@ -19,14 +19,16 @@ The realm owns admin and publisher permissions, player catalogue and freeze poin
 The authorised results publisher is trusted to report real-world football statistics. Gno enforces bounds, permissions and scoring arithmetic but cannot independently prove that a reported goal, assist, clean sheet or card occurred.
 
 ## Demo walkthrough
-1. Connect Adena on deployed Gno realm.
-2. Browse player pool and build an 11-player 4–4–2 under budget.
-3. Submit squad and show wallet approval plus transaction reference.
-4. Re-read manager squad from realm and show edits disabled.
-5. Show admin matchweek lock and publisher assignment.
-6. Enter raw match stats for selected players, including zero-stat records.
-7. Finalize and show realm-computed leaderboard.
-8. Explain publisher trust assumption.
+1. Deploy the realm from the intended admin wallet; `init(cur realm)` records the deployer as admin.
+2. Open the separate operator console and connect the deployer wallet.
+3. Seed the 24-player snapshot in four-player wallet-approved batches.
+4. Configure the results-publisher wallet and verify its address on-chain.
+5. Open the manager app, connect Adena and build an 11-player 4–4–2 under budget.
+6. Submit a squad and show wallet approval, transaction reference and realm-backed squad reload.
+7. Close registration and lock the matchweek from the operator console.
+8. Connect the publisher wallet, enter raw stats (including zero-stat non-appearances), and show duplicate-entry protection.
+9. Finalize and show the realm-computed leaderboard.
+10. Explain the publisher trust assumption and why Gno enforces scoring arithmetic rather than proving match events.
 
 ## Submission links — fill only after verified
 - Public repository: https://github.com/leprechaunxyz/Touchline
@@ -38,6 +40,7 @@ The authorised results publisher is trusted to report real-world football statis
 
 ## Eligibility / release gate
 - [ ] Official Gno formatter, linter and realm tests pass.
+- [ ] Operator console batch seeding, role gating, raw stats and finalization pass on Onyx.
 - [ ] Local devnet transaction lifecycle passes.
 - [ ] Adena and live RPC adapter verified.
 - [ ] Mainnet realm deployed under intended deployer namespace.
