@@ -45,3 +45,5 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Added delimiter validation for catalogue text and a regression test so pipe/semicolon/newline characters cannot corrupt the compact query encoding.
 - Updated README, integration specification, operator runbook and release checklist to reflect the deployer-admin model and the new query contract.
 - These are source changes reviewed against current documentation. Official Gno compilation/tests and live RPC/Adena execution remain unverified.
+
+- Follow-up security correction: removed ineffective `cur.IsCurrent()` checks from admin/publisher guards. Current Gno interrealm guidance says the function's own `cur` is always current; direct-wallet restrictions are enforced using `cur.Previous().IsUserCall()` and identity is derived from `cur.Previous().Address()`.
