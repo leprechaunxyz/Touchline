@@ -208,3 +208,33 @@ func TestPublisherGuardAcceptsDirectAdminFallbackContext(cur realm, t *testing.T
 	testing.SetRealm(testing.NewUserRealm(admin))
 	assertPublisher(cross(cur))
 }
+
+func TestLockMatchweekTransitionsToLocked(cur realm, t *testing.T) {
+	seedValidPlayers()
+	resultsPublisher = address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")
+	managerOrder = []address{"g1manager"}
+	lockMatchweek()
+	if !matchweekLocked { t.Fatal("matchweek should be locked") }
+	if _, err := validateSquad([]int{1,2,3,4,5,6,7,8,9,10,11}); err != "squad submissions are closed" {
+		t.Fatal("squad validation should close after lock")
+	}
+}
+
+func TestFinalizeMatchweekCalculatesManagerScore(cur realm, t *testing.T) {
+	seedValidPlayers()
+	matchweekLocked = true
+	manager := address("g1manager")
+	managerOrder = []address{manager}
+	playerIDs := []int{1,2,3,4,5,6,7,8,9,10,11}
+	squads[manager] = Squad{Manager:manager, PlayerIDs:playerIDs, Submitted:true}
+	for id := 1; id <= 11; id++ {
+		player := players[id]
+		player.Points = id
+		players[id] = player
+		playerStatsSet[id] = true
+	}
+	finalizeMatchweek()
+	if !matchweekFinalized { t.Fatal("matchweek should be finalized") }
+	if squads[manager].Score != 66 { t.Fatalf("expected score 66, got %d", squads[manager].Score) }
+	if GetLeaderboardSummary() != "1|g1manager|66" { t.Fatal("unexpected finalized leaderboard") }
+}
