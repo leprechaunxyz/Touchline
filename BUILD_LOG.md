@@ -15,7 +15,7 @@
 
 ## Release gates — current status
 - [x] Official Gno v1.8.1 formatter and linter.
-- [x] Official Gno v1.8.1 realm test suite (25 tests).
+- [x] Official Gno v1.8.1 realm test suite (27 tests).
 - [x] Frontend JavaScript, seed-data and HTML static checks.
 - [ ] Local devnet lifecycle and multi-identity authorization tests.
 - [ ] Onyx testnet rehearsal.
@@ -71,3 +71,10 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Gno test output: `ok . 1.03s`; 25 test functions are present in the source.
 - Frontend/static workflow run #71 also completed successfully on the same contract source commit.
 - This is verified source/toolchain validation. Local devnet transaction lifecycle, live Adena/RPC integration, Onyx rehearsal and mainnet deployment remain outstanding.
+
+
+## 2026-12-14 — Authorization policy tests
+- Added explicit pure-policy tests for deployer-admin authorization, configured-publisher authorization, admin publisher fallback, rejection of unrelated wallets and rejection of non-user callers.
+- First attempt to assert panics across a realm boundary was not recoverable by the test helper; replaced it with focused policy-function tests while preserving the direct-wallet gate in the public crossing functions.
+- Gno v1.8.1 CI run #18 passed formatting, lint and the expanded 27-test realm suite. Frontend static checks run #88 are also executing on this source revision.
+- Full multi-identity transaction rehearsal is still a local-devnet/Onyx release gate; pure policy tests do not replace it.
