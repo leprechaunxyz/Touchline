@@ -62,3 +62,10 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Remaining release blockers: official Gno formatter/linter/compiler/tests, local devnet and Onyx lifecycle, live Adena and RPC compatibility, funded deployer wallet, mainnet deployment, and demo evidence.
 
 - Added a second GitHub Actions workflow that installs the official Gno toolchain and runs `gno fmt`, `gno lint` and `gno test` against the realm package. The new workflow has been committed; its first run is pending verification.
+
+## 2026-12-14 — Official Gno CI passes
+- Fixed CI toolchain setup by providing `GNOROOT` pointing at the matching Gno v1.8.1 source tree, which supplies the standard-library sources required by the formatter/linter/test runner.
+- GitHub Actions Gno run #6 completed successfully: toolchain install/version, `gno fmt ./...` with no diff, `gno lint ./...`, and `gno test ./...` all passed.
+- Gno test output: `ok . 1.03s`; 25 test functions are present in the source.
+- Frontend/static workflow run #71 also completed successfully on the same contract source commit.
+- This is verified source/toolchain validation. Local devnet transaction lifecycle, live Adena/RPC integration, Onyx rehearsal and mainnet deployment remain outstanding.
