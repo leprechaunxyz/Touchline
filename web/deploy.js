@@ -81,6 +81,7 @@ async function deployRealm(){
     const result=assertExecuted(await window.adena.DoContract({
       messages:[{type:"/vm.m_addpkg",value:{
         creator:walletAddress,
+        send:"",
         max_deposit:"",
         package:{name:window.TOUCHLINE_DEPLOY_PACKAGE.name,path:deploymentPath,files:window.TOUCHLINE_DEPLOY_PACKAGE.files}
       }}],
