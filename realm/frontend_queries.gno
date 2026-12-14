@@ -50,3 +50,7 @@ func GetPlayerStatsStatusSummary(id int) string {
 	if playerStatsSet[id] { return "SET" }
 	return "PENDING"
 }
+
+func GetAdminSummary() string { return string(admin) }
+func GetResultsPublisherSummary() string { return string(resultsPublisher) }
+func ManagerCountSummary() string { return strconv.Itoa(len(managerOrder)) }
