@@ -25,7 +25,7 @@ The source currently uses `gno.land/r/demo/fantasy`. Replace this with the deplo
 MatchStats fields: Minutes (0–130), Goals (0–10), Assists (0–10), CleanSheets (0–1, requires 60+ minutes), Saves (0–50, goalkeeper only), YellowCards (0–2), RedCards (0–1), OwnGoals (0–3). Events require at least one minute played. Every selected player needs a record; non-appearances use all-zero stats. Corrections are unsupported.
 
 ## Read queries used by the frontend
-All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at `V.value`. The manager address argument is cast to Gno's native `address` type, for example `GetManagerSquadSummary(address("g1..."))`.
+All calls use `vm/qeval_json` and expect a JSON object with `results[0]` containing an Amino TypedValue whose string is at `V.value`. The manager address argument is cast to Gno's native `address` type, for example `GetManagerSquadSummary(address("g1..."))`.
 
 | Expression | Return value |
 |---|---|
