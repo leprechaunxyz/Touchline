@@ -41,7 +41,7 @@ The authorised results publisher is trusted to report real-world football statis
 ## Eligibility / release gate
 - [x] Official Gno v1.8.1 formatter/linter checks and 32 realm tests pass in CI.
 - [ ] Operator console batch seeding, role gating, raw stats and finalization pass on Onyx.
-- [ ] Local devnet transaction lifecycle passes.
+- [x] Local devnet transaction lifecycle passes in CI.
 - [ ] Adena and live RPC adapter verified.
 - [ ] Mainnet realm deployed under intended deployer namespace.
 - [ ] Mainnet URL and transaction evidence captured.
