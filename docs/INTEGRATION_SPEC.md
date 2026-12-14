@@ -15,7 +15,7 @@ The source currently uses `gno.land/r/demo/fantasy`. Replace this with the deplo
 | Function | Caller | User arguments |
 |---|---|---|
 | `AddPlayer` | admin | id, name, club, position, price units |
-| `SetResultsPublisher` | admin | publisher address |
+| `SetResultsPublisher` | admin | valid bech32 publisher address |
 | `SubmitSquad` | manager | 11 integer player IDs |
 | `LockMatchweek` | admin | none |
 | `SetPlayerStats` | publisher/admin | player ID, MatchStats |
