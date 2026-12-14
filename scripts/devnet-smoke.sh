@@ -104,4 +104,6 @@ expect_query "GetMatchweekStatus()" "FINALIZED"
 expect_query "GetLeaderboardSummary()" "1|$ADMIN|63"
 expect_query "GetManagerSquadSummary(address(\"$ADMIN\"))" "1,2,3,4,5,6,7,8,9,10,11|63"
 
+TOUCHLINE_RPC="http://$RPC/" TOUCHLINE_REALM="$PKG" TOUCHLINE_ADMIN="$ADMIN" node scripts/rpc-smoke.mjs
+
 echo "Touchline local devnet lifecycle passed: deploy → seed → submit → lock → stats → finalize → leaderboard."
