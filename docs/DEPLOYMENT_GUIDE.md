@@ -1,140 +1,124 @@
-# Touchline deployment guide
+# Touchline mainnet deployment guide
 
-This guide is for the first shared-network deployment. The local Gno toolchain, 32 realm tests, local devnet lifecycle and qeval JSON decoder are already verified in CI. Public-network deployment and live Adena signing are not yet verified.
+The launch target is **Gno mainnet (`gnoland-1`)**. Testnet deployment is not a release prerequisite. Local validation is complete: official Gno v1.8.1 format, lint, 32 realm tests, local devnet transaction lifecycle and qeval_json adapter checks pass in CI. Mainnet package deployment and live Adena signing are not yet verified.
 
-## Important ownership rule
+## Permanent ownership rule
 
-The realm assigns its permanent admin during `init(cur realm)` to the package deployer. Deploy from the wallet that should own the competition. Do not deploy from a disposable CI key or a third-party relayer.
-
-The deployer's address must own the namespace:
+The realm assigns its permanent admin during `init(cur realm)` to the package deployer. Deploy only from the wallet that should own and operate Touchline. The address-based namespace is:
 
 `gno.land/r/<deployer-g1-address>/fantasy`
 
-Never share a seed phrase or private key. A public `g1...` address is safe to share.
+This admin cannot be changed in the MVP. Never deploy from a disposable CI key, third-party relayer or wallet you do not control. Never share a seed phrase or private key.
 
-## Public frontend preview
+## Public frontend and mainnet deployer
 
-The public static frontend is deployed at [Touchline on GitHub Pages](https://leprechaunxyz.github.io/Touchline/). The manager app, operator console and deploy helper are published from the repository's `web/` directory. The Vercel preview remains protected by team SSO.
+- Public frontend: [Touchline](https://leprechaunxyz.github.io/Touchline/)
+- Mainnet deployment helper: [Deploy Touchline to Gno mainnet](https://leprechaunxyz.github.io/Touchline/deploy.html)
+- Mainnet chain ID: `gnoland-1`
+- Mainnet RPC: `https://rpc.gno.land:443`
+- Mainnet explorer: [gno.land](https://gno.land)
 
-The `.github/workflows/pages.yml` workflow validates the frontend and deployment bundle, uploads `web/`, and publishes automatically on pushes to `main`.
-## Browser-assisted Onyx deployment
+The deployment helper bundles the current Gno realm sources, connects to Adena, derives the deployer's address namespace, requests a mainnet AddPackage transaction and verifies the resulting realm admin and initial state. The helper has not yet been verified with a live Adena signing session. A transaction broadcast is not considered success; execution and on-chain verification are required.
 
-The repository includes a wallet-based deployment helper at `web/deploy.html`. The helper is published at [Touchline deployer](https://leprechaunxyz.github.io/Touchline/deploy.html). For local development, run `python3 -m http.server 8080 --directory web` from the repository root and open `http://localhost:8080/deploy.html`. It bundles the current verified realm source, connects to Adena, derives the address-based package path from the connected wallet, requests an Onyx network switch if needed, submits the `/vm.m_addpkg` transaction and verifies that the deployed realm reports the same wallet as admin and starts in `OPEN` state.
+## 1. Confirm the deployer wallet
 
-1. Open the deployer page and connect the wallet intended to own Touchline.
-2. Confirm the derived `gno.land/r/<wallet-address>/fantasy` path.
-3. Fund the wallet from the official Onyx faucet if necessary.
-4. Approve the deployment transaction in Adena and wait for the ownership/status verification.
+Connect the intended admin wallet in Adena. Confirm the displayed `g1...` address and derived realm path before signing. Ensure Adena is connected to Gno mainnet (`gnoland-1`).
 
-The deployer wallet becomes permanent admin. This helper targets Onyx only; it does not activate the manager frontend or deploy to mainnet. If you prefer the CLI route, continue with the steps below.
+Mainnet has no faucet. The wallet must hold unlocked GNOT for transaction gas and package storage deposit. Check the current balance against the expected costs before proceeding.
 
-## 1. Prepare the deployment path
+## 2. Simulate the package deployment
 
-From the repository root:
-
-```sh
-node scripts/configure-deployment.mjs <deployer-g1-address> onyx prepare
-```
-
-For mainnet, use `mainnet` instead of `onyx`.
-
-This updates:
-- `realm/gnomod.toml` to the deployer's address namespace.
-- `web/config.js` to the selected chain/RPC/realm.
-- GnoConnect metadata in both frontend pages.
-
-The `prepare` mode deliberately leaves `demoMode: true`. The UI stays in safe demo mode until deployment is confirmed.
-
-## 2. Fund the Onyx test wallet
-
-Use the official [Gno Faucet Hub](https://faucet.gno.land/), select **Onyx (onyx-1)**, enter the deployer address and complete the CAPTCHA. The faucet is rate-limited per address.
-
-Then verify the balance:
+The official Gno deployment workflow uses `gnokey maketx addpkg`. From the repository root, prepare the module path for the intended address:
 
 ```sh
-gnokey query bank/balances/<deployer-g1-address> \
-  -remote https://rpc.onyx.testnets.gno.land:443
+node scripts/configure-deployment.mjs <deployer-g1-address> mainnet prepare
 ```
 
-Mainnet has no faucet. Do not proceed to mainnet without unlocked GNOT for gas and the package storage deposit.
-
-## 3. Deploy the realm
-
-Install the official Gno toolchain and use a local `gnokey` key whose address matches the deployer address. From the `realm/` directory:
+Then from `realm/`, simulate the deployment before broadcasting:
 
 ```sh
 gnokey maketx addpkg \
   -pkgpath "gno.land/r/<deployer-g1-address>/fantasy" \
   -pkgdir . \
-  -gas-fee 5000ugnot -gas-wanted 5000000 \
-  -chainid onyx-1 \
-  -remote https://rpc.onyx.testnets.gno.land:443 \
+  -chainid gnoland-1 \
+  -remote https://rpc.gno.land:443 \
+  -simulate only \
   <local-key-name>
 ```
 
-Use `-chainid gnoland-1` and `-remote https://rpc.gno.land:443` for mainnet. Before broadcasting, run the same `addpkg` command with `-simulate only` to estimate gas and storage deposit without submitting a transaction. Use the recommended `gas-wanted` and `gas-fee` from the simulation in the broadcast command. The current mainnet and Onyx RPC endpoints have passed status and CORS checks, but no package has been deployed to either shared network.
+Use the simulation output to set adequate `-gas-wanted`, `-gas-fee` and storage-deposit ceiling. Do not guess the required deposit. Gno charges gas and locks a storage deposit based on package bytes; the current documentation describes storage pricing and the `-max-deposit` cap. Confirm the current mainnet parameters and simulation output immediately before signing.
 
-You can also deploy through the Gno Playground with a browser wallet such as Adena; see the official [Gno deployment guide](https://docs.gno.land/builders/getting-started/).
+If deploying through the browser helper, review the full transaction details in Adena and confirm the wallet's fee/deposit estimate is sufficient. Reject the transaction if the network, realm path, admin address or requested amount is unexpected.
 
-## 4. Verify ownership and package state
+## 3. Deploy and verify
 
-Query the deployed realm using the selected RPC:
+After approving the AddPackage transaction, wait for execution. Record the transaction hash and verify the realm directly against mainnet:
 
 ```sh
 gnokey query vm/qeval \
   -data "gno.land/r/<deployer-g1-address>/fantasy.GetAdminSummary()" \
-  -remote <rpc-url>
+  -remote https://rpc.gno.land:443
 
 gnokey query vm/qeval \
   -data "gno.land/r/<deployer-g1-address>/fantasy.GetMatchweekStatus()" \
-  -remote <rpc-url>
+  -remote https://rpc.gno.land:443
 ```
 
 Confirm:
-- The admin summary equals the deployer address.
+- The package exists at the exact address-derived path.
+- The admin summary equals the intended deployer wallet.
 - Matchweek status is `OPEN`.
-- The package is available in gnoweb after the network's package activation delay.
+- Catalogue and manager counts are initially empty.
+- Read-only query responses match the expected schema.
 
-Do not enable the live frontend until those checks pass.
+Do not activate the live manager frontend until these checks pass.
 
-## 5. Activate the frontend
+## 4. Configure and activate the mainnet frontend
 
-After the deployed realm is verified:
+After deployment verification, configure the public frontend with the actual deployer address:
 
 ```sh
-node scripts/configure-deployment.mjs <deployer-g1-address> onyx activate
+node scripts/configure-deployment.mjs <deployer-g1-address> mainnet activate
 npm run check
 ```
 
-Use `mainnet activate` after a mainnet deployment. Commit the resulting module path, RPC, chain ID and `demoMode: false` configuration to GitHub.
+This sets chain ID `gnoland-1`, mainnet RPC, address-derived realm path and `demoMode: false`, and updates GnoConnect metadata in the manager and operator pages. Commit and publish this configuration only after the realm is verified.
 
-## 6. Operate the competition
+## 5. Operate the competition
 
-1. Open `web/operator.html` and connect the deployer/admin wallet.
-2. Seed the player pool in four-player batches before the first manager submits.
-3. Configure a separate results-publisher wallet.
-4. Managers use the squad builder and submit their 11-player squads.
-5. Admin locks the matchweek after registration closes.
-6. Publisher enters each player's raw statistics once.
-7. Admin or publisher finalizes the matchweek and verifies the leaderboard.
+1. Verify and refresh the fixed 24-player snapshot for the chosen matchweek before opening entries.
+2. Connect the deployer/admin wallet to the operator console.
+3. Seed the player catalogue in four-player batches and independently verify IDs, positions and prices.
+4. Configure the results-publisher wallet; verify its address on-chain.
+5. Open the manager app and submit one 11-player squad from a separate manager wallet.
+6. Confirm the immutable squad is readable from mainnet.
+7. Close registration and lock the matchweek from the admin wallet.
+8. Publisher enters each player's raw statistics once; corrections are not supported.
+9. Finalize results and independently verify leaderboard totals.
 
-The local devnet smoke test covers this lifecycle. Repeat it on Onyx before mainnet. The fixed player pool is a 24-player 2026/27 snapshot; verify and refresh it for the actual matchweek before opening entries.
+The local devnet smoke test covers this lifecycle. The mainnet deployment and live multi-wallet lifecycle remain release gates; do not describe the competition as live until those gates pass.
 
-## Network references
+## Mainnet transaction and storage costs
 
-- [Gno networks and chain IDs](https://docs.gno.land/resources/gnoland-networks/)
-- [Gno deployment guide](https://docs.gno.land/builders/getting-started/)
-- [Onyx faucet](https://faucet.gno.land/)
+Gno transactions pay gas, and package deployment also locks a storage deposit. The deposit is proportional to stored bytes and is separate from gas. Use `-simulate only` and current mainnet parameters to estimate costs; do not rely on a fixed deposit guess. Mainnet has no faucet.
 
 ## Adena integration contract
 
-The browser client follows the current official Adena API documentation:
+The browser client follows the Adena API shape previously checked against official developer documentation:
 
 - `AddEstablish("Touchline")` requests domain authorization.
-- `GetAccount()` supplies the connected account under `data.address` and the active `data.chainId`.
-- `DoContract({ messages, memo, networkInfo })` accepts `/vm.m_call` messages. `networkInfo` can request the configured chain and RPC.
-- The UI only reports a transaction as executed when Adena returns `code: 0`, `status: "success"` and a `data.deliverTx` result. A broadcast-only result is not treated as execution confirmation.
+- `GetAccount()` supplies the connected account and active chain.
+- `DoContract({ messages, memo, networkInfo })` submits wallet-signed transactions.
+- The UI only reports a transaction as executed when Adena returns a successful execution response with `data.deliverTx`; a broadcast-only response is not completion.
 
-Official references: [Adena connection](https://docs.adena.app/integrations/establish-connection), [account response](https://docs.adena.app/integrations/get-account-info), and [sign and send a transaction](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction).
+This is an API-contract check, not proof of a live browser-extension session. Live signing and mainnet transaction execution must be verified before launch.
 
-This verifies the API contract against documentation, not a live browser-extension session. A real Adena connect/signing rehearsal remains a release gate.
+## Official references
+
+- [Gno getting started and shared-network deployment](https://docs.gno.land/builders/getting-started/)
+- [Gno transaction and AddPackage reference](https://docs.gno.land/users/interact-with-gnokey/)
+- [Gno storage deposits](https://docs.gno.land/resources/storage-deposit/)
+- [Gno network information](https://docs.gno.land/resources/gnoland-networks/)
+- [Adena connection](https://docs.adena.app/integrations/establish-connection)
+- [Adena account response](https://docs.adena.app/integrations/get-account-info)
+- [Adena sign and send](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction)
