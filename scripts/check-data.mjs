@@ -23,16 +23,17 @@ if (ids.size < 11) throw new Error('player pool must contain at least 11 players
 if (positions.GK < 1 || positions.DEF < 3 || positions.MID < 2 || positions.FWD < 1) throw new Error('player pool cannot form a legal XI');
 console.log(`Static checks passed: ${ids.size} unique players; ${JSON.stringify(positions)}`);
 
+
 for (const page of ['index.html', 'operator.html']) {
   const htmlPath = new URL('../web/' + page, import.meta.url);
   const html = fs.readFileSync(htmlPath, 'utf8');
-  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
-  if (new Set(ids).size !== ids.length) throw new Error(`${page} contains duplicate element IDs`);
-  const assets = [...html.matchAll(/(?:src|href)="([^"]+\\.(?:js|css))"/g)].map(match => match[1]);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  if (new Set(ids).size !== ids.length) throw new Error(\`${page} contains duplicate element IDs\`);
+  const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]);
   for (const asset of assets) {
-    if (/^https?:\\/\\//.test(asset)) continue;
+    if (/^https?:\/\//.test(asset)) continue;
     const assetPath = new URL('../web/' + asset, import.meta.url);
-    if (!fs.existsSync(assetPath)) throw new Error(`${page} references missing asset: ${asset}`);
+    if (!fs.existsSync(assetPath)) throw new Error(\`${page} references missing asset: ${asset}\`);
   }
 }
 console.log('HTML integrity checks passed: unique IDs and local assets exist');
