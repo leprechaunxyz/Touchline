@@ -6,11 +6,12 @@ RPC="127.0.0.1:26657"
 CHAIN="dev"
 KEY="touchline-ci"
 PASSWORD="touchline-ci-ci"
-LOG="\${RUNNER_TEMP:-/tmp}/touchline-gnodev.log"
-PID_FILE="\${RUNNER_TEMP:-/tmp}/touchline-gnodev.pid"
+LOG="${RUNNER_TEMP:-/tmp}/touchline-gnodev.log"
+PID_FILE="${RUNNER_TEMP:-/tmp}/touchline-gnodev.pid"
+KEY_LOG="${RUNNER_TEMP:-/tmp}/touchline-key.log"
 
 cd "$(dirname "$0")/.."
-printf '%s\n%s\n' "$PASSWORD" "$PASSWORD" | gnokey add "$KEY" -insecure-password-stdin -quiet
+printf '%s\n%s\n' "$PASSWORD" "$PASSWORD" | gnokey add "$KEY" -insecure-password-stdin -quiet >"$KEY_LOG" 2>&1
 ADMIN="$(gnokey list | sed -n 's/.*addr: \(g1[0-9a-z]*\).*/\1/p' | head -n 1)"
 if [ -z "$ADMIN" ]; then
   gnokey list
@@ -38,7 +39,7 @@ tx() {
   local fn="$1"; shift
   local args=()
   for arg in "$@"; do args+=(-args "$arg"); done
-  printf '%s\n' "$PASSWORD" | gnokey maketx call -pkgpath "$PKG" -func "$fn" "\${args[@]}" \
+  printf '%s\n' "$PASSWORD" | gnokey maketx call -pkgpath "$PKG" -func "$fn" "${args[@]}" \
     -gas-fee 2000ugnot -gas-wanted 2000000 -broadcast \
     -chainid "$CHAIN" -remote "$RPC" "$KEY" -insecure-password-stdin
 }
