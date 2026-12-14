@@ -39,7 +39,7 @@ The authorised results publisher is trusted to report real-world football statis
 - Live frontend: PENDING
 
 ## Eligibility / release gate
-- [ ] Official Gno formatter, linter and realm tests pass.
+- [x] Official Gno v1.8.1 formatter/linter checks and 25 realm tests pass in CI.
 - [ ] Operator console batch seeding, role gating, raw stats and finalization pass on Onyx.
 - [ ] Local devnet transaction lifecycle passes.
 - [ ] Adena and live RPC adapter verified.
