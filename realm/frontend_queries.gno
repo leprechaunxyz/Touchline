@@ -44,3 +44,9 @@ func GetPlayerCatalogueSummary() string {
 	}
 	return out
 }
+
+func GetPlayerStatsStatusSummary(id int) string {
+	if _, exists := players[id]; !exists { panic("unknown player") }
+	if playerStatsSet[id] { return "SET" }
+	return "PENDING"
+}
