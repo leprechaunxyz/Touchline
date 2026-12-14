@@ -34,3 +34,13 @@ func GetManagerSquadSummary(manager address) string {
 	for i, id := range squad.PlayerIDs { ids[i] = strconv.Itoa(id) }
 	return strings.Join(ids, ",") + "|" + strconv.Itoa(squad.Score)
 }
+
+func GetPlayerCatalogueSummary() string {
+	out := ""
+	for i, id := range playerOrder {
+		player := players[id]
+		if i > 0 { out += ";" }
+		out += strconv.Itoa(player.ID) + "|" + player.Name + "|" + player.Club + "|" + string(player.Position) + "|" + strconv.Itoa(player.Price) + "|" + strconv.Itoa(player.Points)
+	}
+	return out
+}
