@@ -24,7 +24,7 @@ async function query(expression) {
   if (result?.Error) throw new Error(typeof result.Error === "string" ? result.Error : JSON.stringify(result.Error));
   if (!result?.Data) throw new Error("ABCI query returned no data");
   const values = JSON.parse(Buffer.from(result.Data, "base64").toString("utf8"));
-  const value = values?.[0]?.V?.value;
+  const value = values?.results?.[0]?.V?.value;
   if (typeof value !== "string") throw new Error("Unexpected qeval_json TypedValue envelope: " + JSON.stringify(values));
   return value;
 }
