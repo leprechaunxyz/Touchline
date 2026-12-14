@@ -1,18 +1,19 @@
 # Touchline operator runbook
 
-The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`. It covers deployment, player seeding, publisher setup, squad submission, lock, stats, finalization and expected rejection cases. Onyx/mainnet operation still requires separate network verification. It is not evidence that deployment has happened. The browser-based operator workflow lives at `web/operator.html`. See `docs/DEPLOYMENT_GUIDE.md` for the deployer namespace, Onyx faucet, addpkg and activation steps.
+The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`. It covers deployment, player seeding, publisher setup, squad submission, lock, stats, finalization and expected rejection cases. It is not evidence that mainnet deployment has happened. The browser-based operator workflow lives at `web/operator.html`. See `docs/DEPLOYMENT_GUIDE.md` for the mainnet deployer namespace, funding, AddPackage and activation steps.
 
-## 1. Confirm deployment
-- Confirm intended deployer wallet and its `g1...` address.
-- Replace `gno.land/r/demo/fantasy` in `realm/gnomod.toml` with `gno.land/r/<deployer-g1-address>/fantasy`.
+## 1. Confirm mainnet deployment
+- Confirm intended permanent admin wallet and its `g1...` address.
+- Configure `realm/gnomod.toml` to `gno.land/r/<deployer-g1-address>/fantasy`.
 - Keep the same exact path in frontend config and hackathon submission.
-- Rehearse on Onyx (`onyx-1`), then deploy to mainnet (`gnoland-1`) only after tests pass.
+- Deploy only to Gno mainnet (`gnoland-1`) using the intended admin wallet.
+- Verify the package path, admin address, initial `OPEN` status and read-only queries on mainnet.
 
 ## 2. Initialise and configure
 1. The realm's `init(cur realm)` captures `cur.Previous().Address()` as admin during package deployment. Deploy using the intended admin wallet. The separate `web/operator.html` console can seed players, set the publisher, lock the matchweek and enter stats; the realm rejects wallets without the required role.
 2. Call `AddPlayer` for each record in `web/player-pool-2026-27.json`, passing `price_units` as integer `price`.
 3. Verify player count and inspect every player through `PlayerIDAt(index)` and `GetPlayer(id)` in catalogue insertion order.
-4. Call `SetResultsPublisher` with a valid bech32 address belonging to the designated publisher wallet. The realm rejects malformed addresses.
+4. Call `SetResultsPublisher` with a valid bech32 address belonging to the designated publisher wallet.
 5. Verify selected matchweek and prices before opening submissions.
 
 ## 3. Collect squads
@@ -38,4 +39,4 @@ The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`.
 - The package deployer becomes admin permanently during `init(cur realm)`.
 - Never share wallet mnemonic or private key.
 - Publisher is trusted for real-world statistics; Gno validates and computes but cannot verify match events.
-- Distinguish CI local-devnet transactions from browser-wallet activity. Do not advertise the browser prototype as live Adena-signed until tested with the extension and target network.
+- Distinguish CI local-devnet transactions from browser-wallet activity. Do not advertise the app as live until Adena and the mainnet lifecycle have been tested.
