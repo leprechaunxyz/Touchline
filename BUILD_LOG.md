@@ -114,3 +114,19 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Updated the devnet smoke test to copy the realm into a temporary workspace and force the demo namespace there, so CI continues to pass after a real deployer namespace is configured.
 - Static workflow run #148 passed. Gno workflow run #78 passed: format, lint, 32 realm tests, full local devnet lifecycle, local qeval_json decoder, and informational public RPC checks.
 - Public RPC status/CORS are verified; public qeval_json and signed Onyx/mainnet transactions remain outstanding.
+
+
+## 2026-12-14 — Adena transaction hardening and deployer helper
+- Compared the browser integration against Adena's official developer documentation for `AddEstablish`, `GetAccount`, `DoContract`, `/vm.m_call`, and `/vm.m_addpkg` message formats.
+- Both manager and operator clients now validate the Adena account response and require an executed transaction result (`code: 0`, `status: success`, `data.deliverTx`) before displaying a successful wallet action. Mempool-only broadcasts are not described as completed execution.
+- Added a browser-based Onyx deployment helper at `web/deploy.html`. It derives the address-based realm path from the connected Adena wallet, deploys the two Gno source files with `/vm.m_addpkg`, and verifies the on-chain admin and initial OPEN state.
+- Added deterministic deployment-bundle generation and a CI check that the bundled Gno sources match `realm/fantasy.gno` and `realm/frontend_queries.gno` exactly.
+- Static CI passes the deployer JavaScript syntax, bundle consistency, configuration, player seed and HTML integrity checks.
+- A flaky devnet smoke run exposed a startup race between the RPC status endpoint and package deployment. The smoke script now waits for `GetAdminSummary()` to return the expected deployer before proceeding; the full local transaction lifecycle passed again after this fix.
+
+## 2026-12-14 — Frontend preview and public hosting gates
+- Created a Vercel project linked to `leprechaunxyz/Touchline` and verified the manager page, operator console, scripts, styles and player catalogue return HTTP 200.
+- The Vercel project inherits team SSO protection, so the preview is not anonymously accessible to hackathon judges. The Vercel deployment API also reached its free daily deployment quota; the newest deployer helper is committed but not yet on that hosted preview.
+- Added a GitHub Pages workflow for a public static preview. Its first run confirmed the repository has no Pages site configured (GitHub returned 404 from the Pages endpoint). The workflow is manual-only until the owner enables Settings → Pages → Source: GitHub Actions.
+- Updated README, deployment guide, release checklist, hackathon submission draft and Notion execution log to distinguish the working Vercel preview from public hosting, local devnet verification, and unverified Onyx/mainnet deployment.
+- No public-chain transaction has been sent. Keep `web/config.js` in demo mode until the intended admin signs an Onyx deployment and the complete Onyx lifecycle is verified.
