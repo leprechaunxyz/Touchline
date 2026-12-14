@@ -167,3 +167,59 @@ func TestRecordPlayerStatsCalculatesAndStoresPoints(cur realm, t *testing.T) {
 	if players[9].Points != 9 { t.Fatalf("expected 9 points, got %d", players[9].Points) }
 	if GetPlayerStatsStatusSummary(9) != "SET" { t.Fatal("expected stats status SET") }
 }
+
+func expectPanic(t *testing.T, fn func()) {
+	didPanic := false
+	func() {
+		defer func() {
+			if recover() != nil { didPanic = true }
+		}()
+		fn()
+	}()
+	if !didPanic { t.Fatal("expected panic") }
+}
+
+func TestAdminGuardAcceptsDeployerWallet(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	testing.SetRealm(testing.NewUserRealm(admin))
+	assertAdmin(cross(cur))
+}
+
+func TestAdminGuardRejectsOtherWallet(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	testing.SetRealm(testing.NewUserRealm(address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")))
+	expectPanic(t, func() { assertAdmin(cross(cur)) })
+}
+
+func TestAdminGuardRejectsCodeRealmCaller(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/attacker/caller"))
+	expectPanic(t, func() { assertAdmin(cross(cur)) })
+}
+
+func TestPublisherGuardAcceptsConfiguredPublisher(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	resultsPublisher = address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")
+	testing.SetRealm(testing.NewUserRealm(resultsPublisher))
+	assertPublisher(cross(cur))
+}
+
+func TestPublisherGuardAcceptsAdminFallback(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	resultsPublisher = address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")
+	testing.SetRealm(testing.NewUserRealm(admin))
+	assertPublisher(cross(cur))
+}
+
+func TestPublisherGuardRejectsUnconfiguredWallet(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	resultsPublisher = address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")
+	testing.SetRealm(testing.NewUserRealm(address("g1ecely4gjy0yl6s9kt409ll330q9hk2lj9ls3ec")))
+	expectPanic(t, func() { assertPublisher(cross(cur)) })
+}
