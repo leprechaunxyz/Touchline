@@ -19,8 +19,12 @@ if [ -z "$ADMIN" ]; then
   exit 1
 fi
 
+SMOKE_REALM="${RUNNER_TEMP:-/tmp}/touchline-smoke-realm"
+rm -rf "$SMOKE_REALM"
+cp -R realm "$SMOKE_REALM"
+sed -i 's#^module = ".*"#module = "gno.land/r/demo/fantasy"#' "$SMOKE_REALM/gnomod.toml"
 (
-  cd realm
+  cd "$SMOKE_REALM"
   gnodev -deploy-key "$KEY" -no-watch . >"$LOG" 2>&1 &
   echo $! > "$PID_FILE"
 )
