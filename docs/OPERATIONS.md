@@ -9,7 +9,7 @@ This runbook assumes the realm has passed local Gno tests and is deployed to the
 - Rehearse on Onyx (`onyx-1`), then deploy to mainnet (`gnoland-1`) only after tests pass.
 
 ## 2. Initialise and configure
-1. Call `Initialize` from the intended admin wallet. First direct wallet caller becomes permanent admin.
+1. **Critical:** the current realm gives permanent admin to the first direct wallet caller of `Initialize`. Do not leave the deployed realm uninitialized or publicly announce it before the intended admin initializes it. Prefer atomic deployment/initialization if supported; this first-caller design remains a release blocker until its deployment safety is proven.
 2. Call `AddPlayer` for each record in `web/player-pool-2026-27.json`, passing `price_units` as integer `price`.
 3. Verify player count and inspect `GetPlayer(id)`.
 4. Call `SetResultsPublisher` with the publisher wallet address.
