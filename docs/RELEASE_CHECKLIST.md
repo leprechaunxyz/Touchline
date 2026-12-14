@@ -21,7 +21,8 @@ Touchline is not ready to be represented as a live dApp until every required gat
 ## C. Frontend integration
 - [ ] Confirm the Adena API method names, return envelopes and signed call shape against the current wallet version, including multi-message seeding and scalar stats entry.
 - [ ] Confirm RPC ABCI query response envelope and qeval_json Amino payload against the target network.
-- [ ] Verify all qeval expressions against the deployed realm.
+- [x] Verify qeval expressions against the local deployed realm.
+- [ ] Verify all qeval expressions against the target public realm.
 - [ ] Confirm wallet address is passed to the manager-squad query in the format accepted by Gno.
 - [ ] Test wallet rejection, RPC failure, malformed response and no-squad states.
 - [ ] Keep `demoMode: true` until all above pass.
