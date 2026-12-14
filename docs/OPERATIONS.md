@@ -1,6 +1,6 @@
 # Touchline operator runbook
 
-The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`. It covers deployment, player seeding, publisher setup, squad submission, lock, stats, finalization and expected rejection cases. Onyx/mainnet operation still requires separate network verification. It is not evidence that deployment has happened. The browser-based operator workflow lives at `web/operator.html`.
+The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`. It covers deployment, player seeding, publisher setup, squad submission, lock, stats, finalization and expected rejection cases. Onyx/mainnet operation still requires separate network verification. It is not evidence that deployment has happened. The browser-based operator workflow lives at `web/operator.html`. See `docs/DEPLOYMENT_GUIDE.md` for the deployer namespace, Onyx faucet, addpkg and activation steps.
 
 ## 1. Confirm deployment
 - Confirm intended deployer wallet and its `g1...` address.
