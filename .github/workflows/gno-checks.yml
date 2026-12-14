@@ -7,12 +7,16 @@ on:
 jobs:
   gno:
     runs-on: ubuntu-latest
+    env:
+      GNOROOT: ${{ github.workspace }}/.gno-source
     steps:
       - uses: actions/checkout@v4
       - name: Install official Gno toolchain
         run: |
           curl -fsSL https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh
           echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
+      - name: Fetch matching Gno standard-library sources
+        run: git clone --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git "$GNOROOT"
       - name: Verify toolchain
         run: gno version
       - name: Format check
