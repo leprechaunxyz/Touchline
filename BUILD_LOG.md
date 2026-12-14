@@ -52,3 +52,11 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Added scalar `SetPlayerStatsRaw` and read-only operator summaries so the browser can submit stats without serializing a Gno struct argument.
 - Operator UI checks the on-chain admin/publisher addresses and manager count before enabling privileged controls; the realm remains the final authorization boundary.
 - Operator console is disabled while `demoMode: true`. It has not been run against a live Adena wallet or deployed realm.
+
+## 2026-12-14 — Operator console and CI verification
+- Added a separate operator console linked from the manager app. It supports four-player seed batches, publisher configuration, matchweek locking, per-player raw-stat submission and finalization.
+- Added scalar stats entrypoint and read-only role/status summaries so the operator UI can use primitive qeval and wallet-call arguments.
+- Operator controls are gated by on-chain admin/publisher identity and matchweek state; the realm remains authoritative and rejects unauthorized calls.
+- Expanded `npm run check` to syntax-check both frontend scripts and validate player seed data, duplicate HTML IDs and local asset references.
+- GitHub Actions run #62: the `npm run check` step completed successfully. This verifies frontend JavaScript syntax and static data/HTML checks only; it does not compile or test Gno.
+- Remaining release blockers: official Gno formatter/linter/compiler/tests, local devnet and Onyx lifecycle, live Adena and RPC compatibility, funded deployer wallet, mainnet deployment, and demo evidence.
