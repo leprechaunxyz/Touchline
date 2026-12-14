@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PKG="gno.land/r/demo/fantasy"
+RPC="127.0.0.1:26657"
+CHAIN="dev"
+ADMIN="g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5"
+LOG="${RUNNER_TEMP:-/tmp}/touchline-gnodev.log"
+
+cd "$(dirname "$0")/.."
+(
+  cd realm
+  gnodev -no-watch . >"$LOG" 2>&1 &
+  echo $! > "${RUNNER_TEMP:-/tmp}/touchline-gnodev.pid"
+)
+NODE_PID="$(cat "${RUNNER_TEMP:-/tmp}/touchline-gnodev.pid")"
+cleanup() { kill "$NODE_PID" 2>/dev/null || true; }
+trap cleanup EXIT
+
+ready=0
+for _ in $(seq 1 60); do
+  if curl -fsS "http://$RPC/status" >/dev/null 2>&1; then ready=1; break; fi
+  sleep 1
+done
+if [ "$ready" -ne 1 ]; then cat "$LOG"; echo "gnodev did not become ready"; exit 1; fi
+
+tx() {
+  local fn="$1"; shift
+  local args=()
+  for arg in "$@"; do args+=(-args "$arg"); done
+  gnokey maketx call -pkgpath "$PKG" -func "$fn" "${args[@]}" \
+    -gas-fee 2000ugnot -gas-wanted 2000000 -broadcast \
+    -chainid "$CHAIN" -remote "$RPC" devtest
+}
+
+expect_fail() {
+  if tx "$@"; then
+    echo "Expected $1 to fail but it succeeded"
+    exit 1
+  fi
+}
+
+query() { gnokey query vm/qeval -data "$PKG.$1" -remote "$RPC"; }
+expect_query() {
+  local expression="$1" expected="$2" output
+  output="$(query "$expression")"
+  if ! grep -Fq "$expected" <<<"$output"; then
+    echo "Expected query $expression to contain: $expected"
+    echo "$output"
+    exit 1
+  fi
+}
+
+# The local devtest key is the package deployer and therefore the admin.
+expect_query "GetAdminSummary()" "$ADMIN"
+expect_query "GetMatchweekStatus()" "OPEN"
+
+# Seed a legal 1-3-4-3 catalogue with a total squad cost of 100.0 credits.
+tx AddPlayer 1 Keeper "Club A" GK 80
+tx AddPlayer 2 "Defender One" "Club A" DEF 80
+tx AddPlayer 3 "Defender Two" "Club B" DEF 80
+tx AddPlayer 4 "Defender Three" "Club C" DEF 80
+tx AddPlayer 5 "Midfielder One" "Club A" MID 100
+tx AddPlayer 6 "Midfielder Two" "Club B" MID 100
+tx AddPlayer 7 "Midfielder Three" "Club C" MID 100
+tx AddPlayer 8 "Midfielder Four" "Club D" MID 100
+tx AddPlayer 9 "Forward One" "Club A" FWD 100
+tx AddPlayer 10 "Forward Two" "Club B" FWD 100
+tx AddPlayer 11 "Forward Three" "Club C" FWD 80
+tx SetResultsPublisher "$ADMIN"
+
+# The manager commits an XI. A second submission and later catalogue edit must fail.
+tx SubmitSquad 1 2 3 4 5 6 7 8 9 10 11
+expect_fail SubmitSquad 1 2 3 4 5 6 7 8 9 10 11
+expect_fail AddPlayer 12 "Late Player" "Club Z" FWD 50
+
+# Lock only after a squad and publisher exist. Finalization must wait for stats.
+tx LockMatchweek
+expect_query "GetMatchweekStatus()" "LOCKED"
+expect_fail FinalizeMatchweek
+
+# Admin is also the configured publisher in this local smoke test.
+tx SetPlayerStatsRaw 1 90 0 0 1 6 0 0 0
+tx SetPlayerStatsRaw 2 90 1 0 1 0 0 0 0
+tx SetPlayerStatsRaw 3 90 0 1 1 0 0 0 0
+tx SetPlayerStatsRaw 4 0 0 0 0 0 0 0 0
+tx SetPlayerStatsRaw 5 90 1 1 1 0 0 0 0
+tx SetPlayerStatsRaw 6 90 0 0 1 0 0 0 0
+tx SetPlayerStatsRaw 7 45 0 0 0 0 0 0 0
+tx SetPlayerStatsRaw 8 0 0 0 0 0 0 0 0
+tx SetPlayerStatsRaw 9 90 2 1 0 0 0 0 0
+tx SetPlayerStatsRaw 10 60 1 0 0 0 0 0 0
+tx SetPlayerStatsRaw 11 0 0 0 0 0 0 0 0
+expect_fail SetPlayerStatsRaw 1 90 0 0 0 0 0 0 0
+
+tx FinalizeMatchweek
+expect_query "GetMatchweekStatus()" "FINALIZED"
+expect_query "GetLeaderboardSummary()" "1|$ADMIN|63"
+expect_query "GetManagerSquadSummary(address(\"$ADMIN\"))" "1,2,3,4,5,6,7,8,9,10,11|63"
+
+echo "Touchline local devnet lifecycle passed: deploy → seed → submit → lock → stats → finalize → leaderboard."
