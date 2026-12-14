@@ -106,3 +106,11 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Verified status, admin address, compact player catalogue, manager squad using `address("g1...")`, and finalized leaderboard through local RPC.
 - Gno workflow run #55 passed format, lint, all 32 realm tests, full local transaction lifecycle and qeval_json adapter test. Frontend static run #125 passed.
 - Public RPC/CORS and live Adena remain unverified; local node success is not a substitute for Onyx/mainnet integration.
+
+## 2026-12-14 — Public RPC checks and deployment configuration
+- Added a public-network smoke check for both mainnet and Onyx. CI confirmed wildcard CORS, POST, content-type and JSON-RPC status; reported chain IDs `gnoland-1` and `onyx-1`.
+- Added `scripts/configure-deployment.mjs` to set the address-based realm namespace, chain ID, RPC and GnoConnect metadata while keeping demo mode enabled until an explicit `activate` run.
+- Added an isolated configuration test that exercises Onyx prepare/activate and mainnet prepare without mutating the real repository.
+- Updated the devnet smoke test to copy the realm into a temporary workspace and force the demo namespace there, so CI continues to pass after a real deployer namespace is configured.
+- Static workflow run #148 passed. Gno workflow run #78 passed: format, lint, 32 realm tests, full local devnet lifecycle, local qeval_json decoder, and informational public RPC checks.
+- Public RPC status/CORS are verified; public qeval_json and signed Onyx/mainnet transactions remain outstanding.
