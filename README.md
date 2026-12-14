@@ -42,7 +42,7 @@ The designated results publisher is trusted for real-world match statistics. The
 
 ## Run the frontend
 
-From `web/`, run `python3 -m http.server 8080` and open `http://localhost:8080`. No package installation is required.
+From the repository root, run `python3 -m http.server 8080 --directory web` and open `http://localhost:8080`. The manager app is `/`; the separate operator console is `/operator.html`. No package installation is required.
 
 ## Gno realm
 
