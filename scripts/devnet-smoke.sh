@@ -40,7 +40,7 @@ tx() {
   local args=()
   for arg in "$@"; do args+=(-args "$arg"); done
   printf '%s\n' "$PASSWORD" | gnokey maketx call -pkgpath "$PKG" -func "$fn" "${args[@]}" \
-    -gas-fee 2000ugnot -gas-wanted 2000000 -broadcast \
+    -gas-fee 2000ugnot -gas-wanted 10000000 -broadcast \
     -chainid "$CHAIN" -remote "$RPC" "$KEY" -insecure-password-stdin
 }
 
