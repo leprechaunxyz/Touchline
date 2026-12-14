@@ -185,3 +185,26 @@ func TestPublisherAuthorizationPolicy(cur realm, t *testing.T) {
 	if canPublish(address("g1ecely4gjy0yl6s9kt409ll330q9hk2lj9ls3ec"), true) { t.Fatal("unconfigured wallet must be rejected") }
 	if canPublish(resultsPublisher, false) { t.Fatal("non-user caller must be rejected") }
 }
+
+func TestAdminGuardAcceptsDirectWalletContext(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	testing.SetRealm(testing.NewUserRealm(admin))
+	assertAdmin(cross(cur))
+}
+
+func TestPublisherGuardAcceptsDirectPublisherContext(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	resultsPublisher = address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")
+	testing.SetRealm(testing.NewUserRealm(resultsPublisher))
+	assertPublisher(cross(cur))
+}
+
+func TestPublisherGuardAcceptsDirectAdminFallbackContext(cur realm, t *testing.T) {
+	resetTestState()
+	admin = address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")
+	resultsPublisher = address("g1fnakf9vrd6uqn8qdmp88yam4p0ngy572answ9f")
+	testing.SetRealm(testing.NewUserRealm(admin))
+	assertPublisher(cross(cur))
+}
