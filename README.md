@@ -5,7 +5,7 @@ Touchline is a single-matchweek fantasy football competition prototype. Managers
 ## What is implemented
 
 - Stateful Gno realm that assigns admin to the package deployer during realm initialization.
-- Admin-managed player catalogue; catalogue freezes after the first squad submission.
+- Admin-managed player catalogue with deterministic insertion order; catalogue freezes after the first squad submission.
 - One immutable squad per wallet: exactly 11 players, 100.0-credit cap, 1 GK, 3–5 DEF, 2–5 MID, 1–3 FWD.
 - Configurable results publisher and matchweek lock lifecycle.
 - Publisher submits bounded raw match statistics; the realm computes fantasy points from the scoring table below.
