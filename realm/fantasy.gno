@@ -174,8 +174,7 @@ func validateStats(position Position, stats MatchStats) string {
 	return ""
 }
 
-func SetPlayerStats(cur realm, playerID int, stats MatchStats) {
-	assertPublisher(cur)
+func recordPlayerStats(playerID int, stats MatchStats) {
 	if !matchweekLocked || matchweekFinalized { panic("results can only be entered after lock and before finalization") }
 	if playerStatsSet[playerID] { panic("player statistics already submitted") }
 	player, exists := players[playerID]
@@ -187,8 +186,14 @@ func SetPlayerStats(cur realm, playerID int, stats MatchStats) {
 	playerStatsSet[playerID] = true
 }
 
+func SetPlayerStats(cur realm, playerID int, stats MatchStats) {
+	assertPublisher(cur)
+	recordPlayerStats(playerID, stats)
+}
+
 func SetPlayerStatsRaw(cur realm, playerID int, minutes int, goals int, assists int, cleanSheets int, saves int, yellowCards int, redCards int, ownGoals int) {
-	SetPlayerStats(cur, playerID, MatchStats{
+	assertPublisher(cur)
+	recordPlayerStats(playerID, MatchStats{
 		Minutes:minutes,
 		Goals:goals,
 		Assists:assists,
