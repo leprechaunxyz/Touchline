@@ -27,3 +27,10 @@ The designated results publisher supplies real-world match statistics. The realm
 
 ## Environment limitation
 The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and outbound downloads were unavailable. Do not treat source tests as passed until run with the official toolchain.
+
+
+## 2026-12-14 — CI baseline and RPC error handling
+- Added a repeatable `npm run check` script for JavaScript syntax and player-catalogue schema/integrity checks.
+- Added a GitHub Actions workflow for the frontend checks. The workflow file is committed, but no completed Actions run is visible yet; CI is not claimed as passing.
+- Updated the RPC adapter to inspect `response.ResponseBase.Error` as well as top-level JSON-RPC errors. Gno documentation confirms ABCI application errors can arrive inside HTTP 200 responses.
+- No Gno toolchain or live RPC execution is available in this environment. All on-chain release gates remain open.
