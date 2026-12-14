@@ -9,7 +9,7 @@ This runbook assumes the realm has passed local Gno tests and is deployed to the
 - Rehearse on Onyx (`onyx-1`), then deploy to mainnet (`gnoland-1`) only after tests pass.
 
 ## 2. Initialise and configure
-1. **Critical:** the current realm gives permanent admin to the first direct wallet caller of `Initialize`. Do not leave the deployed realm uninitialized or publicly announce it before the intended admin initializes it. Prefer atomic deployment/initialization if supported; this first-caller design remains a release blocker until its deployment safety is proven.
+1. The realm's `init(cur realm)` captures `cur.Previous().Address()` as admin during package deployment. Deploy using the intended admin wallet and verify the stored admin through the admin-only setup rehearsal before proceeding.
 2. Call `AddPlayer` for each record in `web/player-pool-2026-27.json`, passing `price_units` as integer `price`.
 3. Verify player count and inspect `GetPlayer(id)`.
 4. Call `SetResultsPublisher` with the publisher wallet address.
@@ -35,7 +35,7 @@ This runbook assumes the realm has passed local Gno tests and is deployed to the
 4. Capture transaction references, realm URL, stats, standings and demo footage.
 
 ## Safety
-- First caller of `Initialize` becomes admin permanently.
+- The package deployer becomes admin permanently during `init(cur realm)`.
 - Never share wallet mnemonic or private key.
 - Publisher is trusted for real-world statistics; Gno validates and computes but cannot verify match events.
 - Do not advertise local prototype interactions as signed transactions.
