@@ -30,8 +30,10 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Deploy on Onyx using the intended admin wallet and verify the realm captured that deployer as admin.
 - [ ] Seed and independently verify every player record and price.
 - [ ] Configure a separate results publisher wallet.
-- [ ] Complete a full lifecycle: squad submission → lock → stats → finalize → leaderboard.
-- [ ] Rehearse failure paths and capture transaction hashes.
+- [x] Complete a full lifecycle on local gnodev: squad submission → lock → stats → finalize → leaderboard.
+- [ ] Repeat the full lifecycle on Onyx.
+- [x] Local devnet negative cases: duplicate squad, post-submission catalogue mutation, premature finalization and duplicate stats were rejected.
+- [ ] Rehearse Onyx failure paths and capture transaction hashes.
 - [ ] Only then deploy to mainnet with the intended funded wallet.
 - [ ] Publish realm path, source commit, transaction evidence and demo.
 
