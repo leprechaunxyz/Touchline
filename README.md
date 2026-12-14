@@ -4,7 +4,7 @@ Touchline is a single-matchweek fantasy football competition prototype. Managers
 
 ## What is implemented
 
-- Stateful Gno realm with first-caller admin initialization (deployment-critical front-running risk; see release checklist).
+- Stateful Gno realm that assigns admin to the package deployer during realm initialization.
 - Admin-managed player catalogue; catalogue freezes after the first squad submission.
 - One immutable squad per wallet: exactly 11 players, 100.0-credit cap, 1 GK, 3–5 DEF, 2–5 MID, 1–3 FWD.
 - Configurable results publisher and matchweek lock lifecycle.
@@ -82,4 +82,4 @@ Mainnet RPC: `https://rpc.gno.land:443`; gnoweb: `https://gno.land`. Testnet Ony
 
 ## Trust and security model
 
-Gno enforces roster constraints, direct-wallet caller checks, admin/publisher permissions, matchweek lifecycle, bounded statistics, deterministic scoring and persistent score records. It does not prove that publisher-supplied match statistics are true. The publisher address and trust assumption must be disclosed. Admin initialization is first-caller-wins; deploy with the intended admin wallet.
+Gno enforces roster constraints, direct-wallet caller checks, admin/publisher permissions, matchweek lifecycle, bounded statistics, deterministic scoring and persistent score records. It does not prove that publisher-supplied match statistics are true. The publisher address and trust assumption must be disclosed. Admin is captured from the realm deployer during `init(cur realm)`; deploy with the intended admin wallet.
