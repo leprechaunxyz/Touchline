@@ -37,7 +37,7 @@ All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at
 
 The underlying realm also exposes typed queries: `PlayerCount()`, `GetPlayer(id)`, `ManagerCount()`, `ManagerAt(index)`, `GetSquad(manager)`, `GetStanding(rank)`, `GetStandingSummary(rank)`, `IsMatchweekLocked()`, and `IsMatchweekFinalized()`.
 
-The frontend's ABCI response envelope and Amino decoding must be checked against a real RPC response before demo mode is disabled. The documented qeval JSON payload is an array of TypedValue objects; a mocked RPC test is not proof of transport compatibility.
+The frontend reads the module result from `result.response.ResponseBase.Data` and checks `result.response.ResponseBase.Error` because ABCI application errors may be returned inside an HTTP 200 response. The documented qeval JSON payload is an array of TypedValue objects; a mocked RPC test is not proof of transport compatibility. Confirm both fields against a real target-network response before demo mode is disabled.
 
 ## Acceptance criteria
 - [x] Adena connect/account display (mock-provider tested).
