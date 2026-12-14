@@ -44,6 +44,8 @@ The designated results publisher is trusted for real-world match statistics. The
 
 From the repository root, run `python3 -m http.server 8080 --directory web` and open `http://localhost:8080`. The manager app is `/`; the separate operator console is `/operator.html`. No package installation is required.
 
+See [Deployment guide](docs/DEPLOYMENT_GUIDE.md) for address-based realm setup, Onyx faucet, addpkg deployment and safe frontend activation.
+
 ## Gno realm
 
 `realm/fantasy.gno` contains the realm. `realm/gnomod.toml` currently uses the local/demo path `gno.land/r/demo/fantasy`; replace it with the deployer's address-based namespace before deployment.
