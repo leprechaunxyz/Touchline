@@ -61,16 +61,13 @@ var players map[int]Player
 var squads map[address]Squad
 var managerOrder []address
 
-func init() {
+func init(cur realm) {
+	// The package deployer becomes admin at realm creation. This avoids
+	// first-caller ownership capture after the realm is publicly available.
+	admin = cur.Previous().Address()
 	players = make(map[int]Player)
 	squads = make(map[address]Squad)
 	playerStatsSet = make(map[int]bool)
-}
-
-func Initialize(cur realm) {
-	if !cur.IsCurrent() || !cur.Previous().IsUserCall() { panic("initialize must be called directly by a wallet") }
-	if admin != "" { panic("competition already initialized") }
-	admin = cur.Previous().Address()
 }
 
 func assertAdmin(cur realm) {
@@ -135,7 +132,7 @@ func validateSquad(playerIDs []int) (int, string) {
 
 func SubmitSquad(cur realm, player1 int, player2 int, player3 int, player4 int, player5 int, player6 int, player7 int, player8 int, player9 int, player10 int, player11 int) {
 	playerIDs := []int{player1,player2,player3,player4,player5,player6,player7,player8,player9,player10,player11}
-	if !cur.IsCurrent() || !cur.Previous().IsUserCall() { panic("squad submission must come directly from a wallet") }
+	if !cur.Previous().IsUserCall() { panic("squad submission must come directly from a wallet") }
 	if matchweekLocked || matchweekFinalized { panic("squad submissions are closed") }
 	manager := cur.Previous().Address()
 	if _, exists := squads[manager]; exists { panic("squad already submitted; edits are disabled in MVP") }
