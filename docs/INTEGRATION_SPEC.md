@@ -24,7 +24,7 @@ The source currently uses `gno.land/r/demo/fantasy`. Replace this with the deplo
 MatchStats fields: Minutes (0–130), Goals (0–10), Assists (0–10), CleanSheets (0–1, requires 60+ minutes), Saves (0–50, goalkeeper only), YellowCards (0–2), RedCards (0–1), OwnGoals (0–3). Events require at least one minute played. Every selected player needs a record; non-appearances use all-zero stats. Corrections are unsupported.
 
 ## Read queries used by the frontend
-All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at `V.value`. The manager address argument must be cast to Gno's native `address` type in the expression.
+All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at `V.value`. The manager address argument is cast to Gno's native `address` type, for example `GetManagerSquadSummary(address("g1..."))`.
 
 | Expression | Return value |
 |---|---|
@@ -33,7 +33,7 @@ All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at
 | `PlayerIDAt(index)` | decimal player ID as a string, in catalogue insertion order |
 | `GetPlayerCatalogueSummary()` | semicolon-separated player rows; each row is `id|name|club|position|priceUnits|points` |
 | `GetPlayerSummary(id)` | `id|name|club|position|priceUnits|points` |
-| `GetManagerSquadSummary("g1...")` | comma-separated IDs, then `|`, then score; `NONE` if absent |
+| `GetManagerSquadSummary(address("g1..."))` | comma-separated IDs, then `|`, then score; `NONE` if absent |
 | `GetLeaderboardSummary()` | semicolon-separated `rank|manager|score` rows; finalization required |
 
 The underlying realm also exposes typed queries: `PlayerCount()`, `GetPlayer(id)`, `ManagerCount()`, `ManagerAt(index)`, `GetSquad(manager)`, `GetStanding(rank)`, `GetStandingSummary(rank)`, `IsMatchweekLocked()`, and `IsMatchweekFinalized()`.
