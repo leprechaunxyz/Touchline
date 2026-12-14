@@ -12,6 +12,7 @@ for (const [index, player] of data.players.entries()) {
   if (ids.has(player.id)) throw new Error(`duplicate player id: ${player.id}`);
   ids.add(player.id);
   if (!player.name || !player.club) throw new Error(`player[${index}] is missing name or club`);
+  if (/[|;\\r\\n]/.test(player.name) || /[|;\\r\\n]/.test(player.club)) throw new Error(`player[${index}] contains a reserved delimiter`);
   if (!(player.position in positions)) throw new Error(`player[${index}] has invalid position`);
   positions[player.position]++;
   if (!Number.isInteger(player.price_units) || player.price_units <= 0 || player.price_units > 200) {
@@ -19,4 +20,5 @@ for (const [index, player] of data.players.entries()) {
   }
 }
 if (ids.size < 11) throw new Error('player pool must contain at least 11 players');
+if (positions.GK < 1 || positions.DEF < 3 || positions.MID < 2 || positions.FWD < 1) throw new Error('player pool cannot form a legal XI');
 console.log(`Static checks passed: ${ids.size} unique players; ${JSON.stringify(positions)}`);
