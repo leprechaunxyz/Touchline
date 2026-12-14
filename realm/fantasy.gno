@@ -58,6 +58,7 @@ var matchweekFinalized bool
 var squadSubmissionStarted bool
 var playerStatsSet map[int]bool
 var players map[int]Player
+var playerOrder []int
 var squads map[address]Squad
 var managerOrder []address
 
@@ -66,6 +67,7 @@ func init(cur realm) {
 	// first-caller ownership capture after the realm is publicly available.
 	admin = cur.Previous().Address()
 	players = make(map[int]Player)
+	playerOrder = []int{}
 	squads = make(map[address]Squad)
 	playerStatsSet = make(map[int]bool)
 }
@@ -95,6 +97,7 @@ func AddPlayer(cur realm, id int, name string, club string, position Position, p
 	if position != Goalkeeper && position != Defender && position != Midfielder && position != Forward { panic("invalid player position") }
 	if _, exists := players[id]; exists { panic("player id already exists") }
 	players[id] = Player{ID:id, Name:name, Club:club, Position:position, Price:price}
+	playerOrder = append(playerOrder, id)
 }
 
 func LockMatchweek(cur realm) {
