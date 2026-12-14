@@ -93,7 +93,7 @@ func SetResultsPublisher(cur realm, publisher address) {
 func AddPlayer(cur realm, id int, name string, club string, position Position, price int) {
 	assertAdmin(cur)
 	if matchweekLocked || matchweekFinalized || squadSubmissionStarted { panic("player catalogue is locked after the first squad submission") }
-	if id <= 0 || name == "" || club == "" || strings.Contains(name, "|") || strings.Contains(club, "|") || price <= 0 || price > 200 { panic("invalid player data") }
+	if id <= 0 || name == "" || club == "" || strings.Contains(name, "|") || strings.Contains(club, "|") || strings.Contains(name, ";") || strings.Contains(club, ";") || strings.Contains(name, "\n") || strings.Contains(club, "\n") || price <= 0 || price > 200 { panic("invalid player data") }
 	if position != Goalkeeper && position != Defender && position != Midfielder && position != Forward { panic("invalid player position") }
 	if _, exists := players[id]; exists { panic("player id already exists") }
 	players[id] = Player{ID:id, Name:name, Club:club, Position:position, Price:price}
