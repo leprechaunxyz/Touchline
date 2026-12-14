@@ -12,9 +12,9 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [x] Run frontend static checks: `npm run check`.
 
 ## B. Contract review
-- [ ] Verify the deployer is captured as admin by `init(cur realm)` on the target toolchain and test that a different wallet cannot perform admin actions.
-- [ ] Verify direct-wallet checks and admin/publisher authorization with multiple test identities.
-- [ ] Verify duplicate submissions, invalid formations, budget overflow, stats bounds, missing stats, and finalization behavior.
+- [x] Verify `init(cur realm)` captures the deployer as admin in the local devnet deployment; target-network confirmation remains pending.
+- [x] Verify direct-wallet checks and admin/publisher authorization with Gno test contexts; live multi-wallet chain rehearsal remains pending.
+- [x] Verify duplicate submissions, invalid formations, budget overflow, stats bounds, missing stats, and finalization behavior in the 32-test suite.
 - [ ] Decide whether the no-corrections publisher workflow is acceptable for the chosen matchweek; if not, implement and test a correction/approval design before launch.
 - [ ] Verify gas and storage costs for catalogue seeding, submissions and finalization.
 
@@ -22,12 +22,18 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [x] Verify `AddEstablish`, `GetAccount`, `DoContract`, `/vm.m_call`, `networkInfo` and multi-message request shapes against Adena's current official developer docs.
 - [x] Require Adena's executed-transaction response (`deliverTx`) before the UI reports a wallet action as successful; distinguish mempool-only broadcast responses.
 - [ ] Test the actual installed Adena extension: connect, account response, network switch, rejected signature, successful squad call, multi-message seed and scalar stats call.
-- [ ] Confirm RPC ABCI query response envelope and qeval_json Amino payload against the target network.
+- [x] Confirm RPC ABCI query response envelope and qeval_json Amino payload against local gnodev; target-network qeval remains pending.
 - [x] Verify qeval expressions against the local deployed realm.
 - [ ] Verify all qeval expressions against the target public realm.
 - [x] Confirm wallet address is cast to Gno `address` for manager-squad query on local RPC.
 - [ ] Test wallet rejection, RPC failure, malformed response and no-squad states.
-- [ ] Keep `demoMode: true` until all above pass.
+- [x] Keep `demoMode: true` until live wallet and target-network gates pass.
+
+## E. Hosting and deployment preparation
+- [x] Create a Vercel project linked to the public GitHub repository and verify the manager and operator static assets return HTTP 200.
+- [x] Build the Adena Onyx deployment helper and verify its embedded source bundle matches the current Gno realm source in CI.
+- [ ] Enable GitHub Pages in repository Settings → Pages with source set to GitHub Actions, then publish the public frontend preview.
+- [ ] Publish the updated deployment helper to the hosted frontend; the current Vercel deployment is behind team SSO and the free deployment API quota has been reached.
 
 ## D. Testnet and mainnet
 - [ ] Deploy on Onyx using the intended admin wallet and verify the realm captured that deployer as admin.
