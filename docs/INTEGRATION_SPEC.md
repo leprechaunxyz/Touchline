@@ -50,7 +50,8 @@ The frontend reads the module result from `result.response.ResponseBase.Data` an
 - [x] Client-side squad validation; realm remains authoritative.
 - [x] 11 integer arguments for signed SubmitSquad call (mock-provider tested).
 - [x] Mock RPC read path for catalogue, manager squad, matchweek status and standings.
-- [ ] Official Gno format, lint, compile and realm tests (also wired into GitHub Actions; latest run still needs verification).
+- [x] Official Gno v1.8.1 format check, lint and all 25 realm tests pass in GitHub Actions.
+- [ ] Local devnet lifecycle and deployed-realm behavior.
 - [ ] Live Adena extension verification.
 - [ ] Live RPC envelope and qeval argument verification.
 - [ ] Onyx testnet lifecycle and authorization rehearsal.
