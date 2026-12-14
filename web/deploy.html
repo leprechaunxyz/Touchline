@@ -4,50 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101713">
-<meta name="gnoconnect:rpc" content="https://rpc.onyx.testnets.gno.land:443">
-<meta name="gnoconnect:chainid" content="onyx-1">
+<meta name="gnoconnect:rpc" content="https://rpc.gno.land:443">
+<meta name="gnoconnect:chainid" content="gnoland-1">
 <meta name="gnoconnect:txdomains" content="auto">
-<title>Touchline — Realm Deployment</title>
+<title>Touchline — Gno Mainnet Deployment</title>
 <link rel="stylesheet" href="deploy.css">
 </head>
 <body>
 <main class="deploy-shell">
   <a class="back-link" href="./index.html">← Back to Touchline</a>
   <header>
-    <div class="eyebrow">TOUCHLINE / RELEASE ENGINEERING</div>
-    <h1>Deploy the <em>realm.</em></h1>
-    <p class="intro">Deploy the verified Touchline contract to Gno Onyx testnet. The wallet that signs this transaction becomes the permanent realm admin.</p>
+    <div class="eyebrow">TOUCHLINE / MAINNET RELEASE</div>
+    <h1>Deploy to <em>Gno mainnet.</em></h1>
+    <p class="intro">Publish the verified Touchline realm to gnoland-1. The wallet that signs this transaction becomes the permanent realm administrator.</p>
   </header>
   <section class="warning">
-    <strong>Permanent ownership</strong>
-    <p>Use the wallet that should control Touchline. The deployer address is stored as admin during realm initialization and cannot be changed in this MVP. Never deploy from a wallet you do not control. Never share your seed phrase or private key.</p>
+    <strong>Permanent ownership — read before signing</strong>
+    <p>Use the wallet that should permanently control Touchline. The deployer address is stored as admin during realm initialization and cannot be changed in this MVP. Verify the derived realm path and ensure the wallet has sufficient GNOT for gas and package storage. Never share your seed phrase or private key.</p>
   </section>
   <section class="deploy-card">
-    <div class="card-row"><span>NETWORK</span><strong>Gno Onyx · onyx-1</strong></div>
-    <div class="card-row"><span>RPC</span><strong>rpc.onyx.testnets.gno.land</strong></div>
+    <div class="card-row"><span>NETWORK</span><strong>Gno Mainnet · gnoland-1</strong></div>
+    <div class="card-row"><span>RPC</span><strong>rpc.gno.land:443</strong></div>
     <div class="card-row"><span>PACKAGE</span><strong>fantasy</strong></div>
-    <div class="card-row"><span>SOURCE FILES</span><strong>2 verified Gno files</strong></div>
-    <div class="card-row"><span>DEPLOY DEPOSIT</span><strong>1 ugnot (plus network gas/storage)</strong></div>
+    <div class="card-row"><span>SOURCE FILES</span><strong>2 bundled Gno source files</strong></div>
     <div class="card-row"><span>WALLET</span><strong id="walletAddress">Not connected</strong></div>
     <div class="card-row"><span>REALM PATH</span><strong id="realmPath">Connect wallet to derive path</strong></div>
     <div class="actions">
       <button id="connectButton" class="secondary">Connect Adena</button>
-      <button id="deployButton" disabled>Deploy to Onyx →</button>
+      <button id="deployButton" disabled>Deploy to Gno mainnet →</button>
     </div>
-    <p id="status" class="status" role="status">Connect the intended admin wallet to continue.</p>
+    <p id="status" class="status" role="status">Connect the intended permanent admin wallet to continue.</p>
     <div id="verification" class="verification" hidden></div>
   </section>
   <section class="help">
     <h2>Before deploying</h2>
     <ol>
       <li>Install and unlock <a href="https://adena.app/" target="_blank" rel="noopener">Adena</a>.</li>
-      <li>Switch to Onyx or approve the network switch requested by Adena.</li>
-      <li>Fund the wallet with testnet GNOT using the <a href="https://faucet.gno.land/" target="_blank" rel="noopener">official Gno faucet</a>.</li>
-      <li>Review the package path and transaction details in Adena before approving.</li>
+      <li>Switch Adena to Gno mainnet (gnoland-1).</li>
+      <li>Fund the wallet with mainnet GNOT. There is no mainnet faucet.</li>
+      <li>Review the permanent admin address, realm path, network and transaction details in Adena before approving.</li>
+      <li>Wait for execution and the helper's on-chain admin/status verification. A broadcast alone is not confirmation.</li>
     </ol>
-    <p>This helper deploys to Onyx only. It does not activate the manager frontend or deploy to mainnet. Those steps remain gated on a successful Onyx lifecycle rehearsal.</p>
+    <p>This helper targets Gno mainnet only. It does not activate the manager frontend; live mode stays disabled until the deployed realm and operator lifecycle are verified.</p>
   </section>
-  <footer>TOUCHLINE · DEPLOYER SIGNATURE REQUIRED · NO KEYS LEAVE ADENA</footer>
+  <footer>TOUCHLINE · GNOLAND-1 · DEPLOYER SIGNATURE REQUIRED · NO KEYS LEAVE ADENA</footer>
 </main>
 <script src="deploy-package.js"></script>
 <script src="deploy.js"></script>
