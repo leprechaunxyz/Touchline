@@ -60,3 +60,5 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Expanded `npm run check` to syntax-check both frontend scripts and validate player seed data, duplicate HTML IDs and local asset references.
 - GitHub Actions run #62: the `npm run check` step completed successfully. This verifies frontend JavaScript syntax and static data/HTML checks only; it does not compile or test Gno.
 - Remaining release blockers: official Gno formatter/linter/compiler/tests, local devnet and Onyx lifecycle, live Adena and RPC compatibility, funded deployer wallet, mainnet deployment, and demo evidence.
+
+- Added a second GitHub Actions workflow that installs the official Gno toolchain and runs `gno fmt`, `gno lint` and `gno test` against the realm package. The new workflow has been committed; its first run is pending verification.
