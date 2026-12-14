@@ -29,13 +29,13 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Test wallet rejection, RPC failure, malformed response and no-squad states.
 - [x] Keep `demoMode: true` until live wallet and target-network gates pass.
 
-## E. Hosting and deployment preparation
+## D. Hosting and deployment preparation
 - [x] Create a Vercel project linked to the public GitHub repository and verify the manager and operator static assets return HTTP 200.
 - [x] Build the Adena Onyx deployment helper and verify its embedded source bundle matches the current Gno realm source in CI.
 - [ ] Enable GitHub Pages in repository Settings → Pages with source set to GitHub Actions, then publish the public frontend preview.
 - [ ] Publish the updated deployment helper to the hosted frontend; the current Vercel deployment is behind team SSO and the free deployment API quota has been reached.
 
-## D. Testnet and mainnet
+## E. Testnet and mainnet
 - [ ] Deploy on Onyx using the intended admin wallet and verify the realm captured that deployer as admin.
 - [ ] Seed and independently verify every player record and price.
 - [ ] Configure a separate results publisher wallet.
@@ -46,7 +46,7 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Only then deploy to mainnet with the intended funded wallet.
 - [ ] Publish realm path, source commit, transaction evidence and demo.
 
-## E. Competition integrity
+## F. Competition integrity
 - [ ] Select a real matchweek and freeze the player pool before entries open.
 - [ ] Verify the seed subset against an authoritative current player list; it is not a complete live catalogue.
 - [ ] Publish scoring rules, publisher identity/trust model, correction policy, tie-break rule and submission deadline.
