@@ -16,7 +16,7 @@ Touchline is a single-matchweek fantasy football competition prototype. Managers
 
 ## Current status — important
 
-This is a source prototype, **not yet a deployed dApp**. Official Gno v1.8.1 formatting, linting and all 32 realm tests pass in GitHub Actions. Frontend JavaScript and static data/HTML checks also pass in CI. A full local devnet transaction lifecycle and the actual qeval_json response decoder pass in CI, including the manager-address query. Live Adena extension behavior, public RPC/CORS, Onyx rehearsal and mainnet deployment remain unverified; no public-chain transaction has been sent.
+This is a source prototype, **not yet a deployed dApp**. Official Gno v1.8.1 formatting, linting and all 32 realm tests pass in GitHub Actions. Frontend JavaScript and static data/HTML checks also pass in CI. A full local devnet transaction lifecycle and the actual qeval_json response decoder pass in CI, including the manager-address query. Mainnet and Onyx RPC status plus browser CORS preflight are verified from CI. Live Adena extension signing, public-chain qeval calls, Onyx package deployment and mainnet deployment remain unverified.
 
 The 24-player seed pool in `web/player-pool-2026-27.json` is a fixed snapshot, not a live feed or complete FPL catalogue. Recheck it before choosing a matchweek. `web/config.js` deliberately keeps `demoMode: true` and a placeholder realm path, so live submission is disabled until the realm is tested and deployed.
 
