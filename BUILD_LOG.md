@@ -99,3 +99,10 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Final query verified matchweek status `FINALIZED` and leaderboard `1|<local-admin>|63`; manager squad query returned all 11 IDs and score 63.
 - Gno v1.8.1 run #42 passed formatter, lint, all 32 realm tests and the local devnet lifecycle step. Frontend static run #112 passed.
 - This is real transaction execution on an ephemeral local Gno node, not a public-chain deployment. Onyx, live Adena/RPC and mainnet remain outstanding.
+
+## 2026-12-14 — Live qeval_json envelope verified and frontend decoder fixed
+- Extended the local devnet smoke test to call `vm/qeval_json` through actual JSON-RPC and decode the base64 `ResponseBase.Data`.
+- The test exposed the real response shape: an object with `results[0]` containing the TypedValue, not a bare array. The manager and operator frontends were both corrected from `[0].V.value` to `results[0].V.value`.
+- Verified status, admin address, compact player catalogue, manager squad using `address("g1...")`, and finalized leaderboard through local RPC.
+- Gno workflow run #55 passed format, lint, all 32 realm tests, full local transaction lifecycle and qeval_json adapter test. Frontend static run #125 passed.
+- Public RPC/CORS and live Adena remain unverified; local node success is not a substitute for Onyx/mainnet integration.
