@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713">
+<meta name="gnoconnect:rpc" content="https://rpc.gno.land:443">
+<meta name="gnoconnect:chainid" content="gnoland-1">
+<meta name="gnoconnect:txdomains" content="auto">
+<title>Touchline — Operator Console</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="operator.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">T</span><span>TOUCHLINE<small>OPERATOR CONSOLE</small></span></a>
+<div class="side-label">WORKSPACE</div>
+<a class="operator-nav" href="index.html">← Squad builder</a>
+<div class="side-bottom"><div class="chain-pill">ADMIN / PUBLISHER</div><p>All operations are enforced by the Gno realm. A connected wallet without the required role cannot perform privileged actions.</p><div class="profile"><div class="avatar">O</div><div><strong id="operatorName">Operator</strong><small id="operatorAddress">Not connected</small></div></div></div>
+</aside>
+<main class="main operator-main">
+<header class="topbar"><div>TOUCHLINE / OPERATIONS</div><div class="top-actions"><span id="operatorStatus">DEMO CONFIGURATION</span><button id="operatorConnect" class="connect">Connect Adena ↗</button></div></header>
+<section class="hero operator-hero"><div><div class="eyebrow">COMPETITION CONTROL</div><h1>Run the <em>matchweek.</em></h1><p>Seed the player pool, assign the results publisher, lock entries and finalize scores.</p></div><div class="hero-round"><span>OPS</span><strong>01</strong></div></section>
+<div id="demoWarning" class="operator-warning">Demo mode is enabled. Configure a deployed realm path and set <code>demoMode: false</code> only after the Gno release gates pass. No transaction controls are active.</div>
+<section class="operator-grid">
+<article class="panel operator-card">
+<div class="eyebrow">01 / PLAYER CATALOGUE</div><h2>Seed players</h2><p>Seed the fixed player snapshot in small batches. Complete this before the first manager submits a squad; the realm freezes the catalogue after that.</p>
+<div class="operator-stat"><strong id="seedProgress">—</strong><span>players registered</span></div>
+<button id="seedButton" class="submit-btn" disabled>Seed next batch →</button>
+<small id="seedFeedback" class="operator-feedback">Connect to a deployed realm to inspect catalogue state.</small>
+</article>
+<article class="panel operator-card">
+<div class="eyebrow">02 / ACCESS CONTROL</div><h2>Results publisher</h2><p>Set the wallet that will submit raw match statistics. The realm accepts only the admin or this publisher for results operations.</p>
+<label for="publisherAddress">Publisher Gno address</label><input id="publisherAddress" class="search operator-input" placeholder="g1..." autocomplete="off">
+<button id="publisherButton" class="submit-btn" disabled>Set publisher →</button>
+<small id="publisherFeedback" class="operator-feedback">A valid bech32 address is required.</small>
+</article>
+<article class="panel operator-card">
+<div class="eyebrow">03 / ENTRY CONTROL</div><h2>Lock matchweek</h2><p>Lock only after registration closes and all squads are committed. Locking permanently closes squad submissions.</p>
+<button id="lockButton" class="submit-btn" disabled>Lock matchweek →</button>
+<small id="lockFeedback" class="operator-feedback">Current status: unknown.</small>
+</article>
+<article class="panel operator-card">
+<div class="eyebrow">04 / RESULTS</div><h2>Finalize standings</h2><p>After every selected player has a stats record, finalize the matchweek. The realm calculates and stores each manager’s total.</p>
+<button id="finalizeButton" class="submit-btn" disabled>Finalize results →</button>
+<small id="finalizeFeedback" class="operator-feedback">Finalization is irreversible in this MVP.</small>
+</article>
+</section>
+<section class="panel stats-panel">
+<div class="panel-head"><div><div class="eyebrow">05 / RESULTS PUBLISHER</div><h2>Enter player statistics</h2></div><span id="statsCount">—</span></div>
+<p class="stats-disclaimer">Submit one raw-stat record per player. Each player can be recorded only once; corrections are not supported. Use all-zero values for a player who did not appear.</p>
+<div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>Player</th><th>Club / Position</th><th>Min</th><th>G</th><th>A</th><th>CS</th><th>Saves</th><th>YC</th><th>RC</th><th>OG</th><th>Status</th><th></th></tr></thead><tbody id="statsRows"><tr><td colspan="12">Connect to a deployed realm to load the player catalogue.</td></tr></tbody></table></div>
+</section>
+<footer>TOUCHLINE · OPERATOR ACTIONS ARE WALLET-SIGNED AND REALM-VALIDATED</footer>
+</main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="config.js"></script><script src="operator.js"></script>
+</body></html>
