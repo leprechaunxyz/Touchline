@@ -11,7 +11,7 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Run frontend static checks: `npm run check`.
 
 ## B. Contract review
-- [ ] Verify first-caller initialization cannot be front-run on the deployment path. The current `Initialize` function is first-caller-wins; do not expose an uninitialized deployed realm to public callers.
+- [ ] Verify the deployer is captured as admin by `init(cur realm)` on the target toolchain and test that a different wallet cannot perform admin actions.
 - [ ] Verify direct-wallet checks and admin/publisher authorization with multiple test identities.
 - [ ] Verify duplicate submissions, invalid formations, budget overflow, stats bounds, missing stats, and finalization behavior.
 - [ ] Decide whether the no-corrections publisher workflow is acceptable for the chosen matchweek; if not, implement and test a correction/approval design before launch.
@@ -41,4 +41,4 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Do not promise prizes, payouts or trustless match-data verification; these are outside this MVP.
 
 ## Deployment safety note
-The current contract grants admin to the first wallet that calls `Initialize`. This is a deployment-critical risk. The intended admin must initialize immediately as part of a controlled deployment procedure, and the realm must not be announced or left available while uninitialized. If deployment tooling supports atomic initialization, prefer it. Do not treat this warning as a substitute for a verified deployment-time ownership design.
+The realm assigns admin during `init(cur realm)` using the previous realm's address, which Gno documents as the package deployer during realm creation. This removes the public first-caller claim path. Still verify this behavior on the pinned toolchain and test that non-deployer wallets cannot call admin methods before mainnet.
