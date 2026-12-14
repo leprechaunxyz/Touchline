@@ -109,3 +109,16 @@ The local devnet smoke test covers this lifecycle. Repeat it on Onyx before main
 - [Gno networks and chain IDs](https://docs.gno.land/resources/gnoland-networks/)
 - [Gno deployment guide](https://docs.gno.land/builders/getting-started/)
 - [Onyx faucet](https://faucet.gno.land/)
+
+## Adena integration contract
+
+The browser client follows the current official Adena API documentation:
+
+- `AddEstablish("Touchline")` requests domain authorization.
+- `GetAccount()` supplies the connected account under `data.address` and the active `data.chainId`.
+- `DoContract({ messages, memo, networkInfo })` accepts `/vm.m_call` messages. `networkInfo` can request the configured chain and RPC.
+- The UI only reports a transaction as executed when Adena returns `code: 0`, `status: "success"` and a `data.deliverTx` result. A broadcast-only result is not treated as execution confirmation.
+
+Official references: [Adena connection](https://docs.adena.app/integrations/establish-connection), [account response](https://docs.adena.app/integrations/get-account-info), and [sign and send a transaction](https://docs.adena.app/integrations/transactions/sign-and-send-a-transaction).
+
+This verifies the API contract against documentation, not a live browser-extension session. A real Adena connect/signing rehearsal remains a release gate.
