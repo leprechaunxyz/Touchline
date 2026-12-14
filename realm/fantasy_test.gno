@@ -102,3 +102,10 @@ func TestScoringShortAppearance(cur realm,t *testing.T) {
 func TestScoringGoalkeeperSaveRemainder(cur realm,t *testing.T) {
 	if calculatePoints(Goalkeeper,MatchStats{Minutes:90,Saves:8})!=4 { t.Fatal("expected 4 points") }
 }
+
+func TestPlayerIDAtUsesCatalogueOrder(cur realm, t *testing.T) {
+	playerOrder = []int{42, 7}
+	if PlayerIDAt(0) != "42" || PlayerIDAt(1) != "7" {
+		t.Fatal("player index did not preserve catalogue order")
+	}
+}
