@@ -6,7 +6,7 @@ Touchline is not ready to be represented as a live dApp until every required gat
 - [ ] Install the official Gno toolchain from the current Gno documentation.
 - [x] Run `gno fmt ./...` and confirm no formatter diff.
 - [x] Run `gno lint ./...`; no findings.
-- [x] Run `gno test ./...`; all 27 realm tests pass in CI.
+- [x] Run `gno test ./...`; all 30 realm tests pass in CI.
 - [x] Confirm Gno and frontend GitHub Actions checks pass on the current contract source commit.
 - [ ] Confirm the module path and realm package path are correct.
 - [x] Run frontend static checks: `npm run check`.
