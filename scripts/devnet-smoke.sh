@@ -41,6 +41,23 @@ for _ in $(seq 1 60); do
   sleep 1
 done
 if [ "$ready" -ne 1 ]; then cat "$LOG"; echo "gnodev did not become ready"; exit 1; fi
+echo "RPC status endpoint ready; waiting for realm deployment."
+realm_ready=0
+for _ in $(seq 1 60); do
+  if output="$(gnokey query vm/qeval -data "$PKG.GetAdminSummary()" -remote "$RPC" 2>&1)" && grep -Fq "$ADMIN" <<<"$output"; then
+    realm_ready=1
+    echo "Realm package ready; deployer admin verified."
+    break
+  fi
+  sleep 1
+done
+if [ "$realm_ready" -ne 1 ]; then
+  echo "Realm package did not become queryable for the deployer."
+  echo "Last query output: ${output:-<none>}"
+  echo "--- gnodev startup log ---"
+  cat "$LOG"
+  exit 1
+fi
 
 tx() {
   local fn="$1"; shift
