@@ -117,3 +117,12 @@ func TestCatalogueFieldRejectsReservedDelimiters(cur realm, t *testing.T) {
 	if validCatalogueField("Name\nWithNewline") { t.Fatal("newline must be rejected") }
 	if validCatalogueField("Name\rWithCarriageReturn") { t.Fatal("carriage return must be rejected") }
 }
+
+func TestPublisherAddressValidation(cur realm, t *testing.T) {
+	if address("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5").IsValid() != true {
+		t.Fatal("expected a valid bech32 address")
+	}
+	if address("").IsValid() {
+		t.Fatal("empty publisher address must be rejected")
+	}
+}
