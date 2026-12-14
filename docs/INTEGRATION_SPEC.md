@@ -2,14 +2,15 @@
 
 This document describes the implemented source interface and the checks still required before live use.
 
-## Networks
-| Environment | Chain ID | RPC |
+## Public network
+| Network | Chain ID | RPC |
 |---|---|---|
-| Mainnet | `gnoland-1` | `https://rpc.gno.land:443` |
-| Onyx testnet | `onyx-1` | `https://rpc.onyx.testnets.gno.land:443` |
+| Gno mainnet | `gnoland-1` | `https://rpc.gno.land:443` |
+
+The public frontend and deployment helper target mainnet only. Local gnodev is used for automated development tests; it is not a launch environment.
 
 ## Realm path
-The source currently uses `gno.land/r/demo/fantasy`. Replace this with the deployer's address namespace before deployment and update `web/config.js` to match exactly.
+The source currently uses the placeholder `gno.land/r/demo/fantasy`. Replace this with the intended deployer's address namespace before deployment and update `web/config.js` to match exactly. The package deployer becomes permanent admin during `init(cur realm)`.
 
 ## Transactions
 | Function | Caller | User arguments |
@@ -43,22 +44,21 @@ All calls use `vm/qeval_json` and expect a JSON object with `results[0]` contain
 
 The underlying realm also exposes typed queries: `PlayerCount()`, `GetPlayer(id)`, `ManagerCount()`, `ManagerAt(index)`, `GetSquad(manager)`, `GetStanding(rank)`, `GetStandingSummary(rank)`, `IsMatchweekLocked()`, and `IsMatchweekFinalized()`.
 
-The frontend reads the module result from `result.response.ResponseBase.Data` and checks `result.response.ResponseBase.Error` because ABCI application errors may be returned inside an HTTP 200 response. The qeval JSON payload is an object with a `results` array of TypedValue objects. The local devnet smoke test verifies `ResponseBase.Data`, `ResponseBase.Error`, base64 decoding, `results[0].V.value` and the manager-address expression. Public RPC/CORS and target-network behavior still need verification.
+The frontend reads the module result from `result.response.ResponseBase.Data` and checks `result.response.ResponseBase.Error` because ABCI application errors may be returned inside an HTTP 200 response. The qeval JSON payload is an object with a `results` array of TypedValue objects. The local devnet smoke test verifies `ResponseBase.Data`, `ResponseBase.Error`, base64 decoding, `results[0].V.value` and the manager-address expression. Mainnet query behavior against the deployed realm remains a release gate.
 
 ## Acceptance criteria
-- [x] Adena connect/account display (mock-provider tested).
+- [x] Adena connect/account display and request shapes checked against official documentation.
 - [x] Client-side squad validation; realm remains authoritative.
-- [x] 11 integer arguments for signed SubmitSquad call (mock-provider tested).
+- [x] 11 integer arguments for signed SubmitSquad call.
 - [x] Mock RPC read path for catalogue, manager squad, matchweek status and standings.
 - [x] Official Gno v1.8.1 format check, lint and all 32 realm tests pass in GitHub Actions.
-- [ ] Live Adena extension verification.
 - [x] Local RPC envelope and qeval argument verification.
-- [x] Public mainnet/Onyx RPC status, chain IDs and CORS preflight.
-- [ ] Public-network qeval_json and deployed-realm query verification.
+- [x] Mainnet RPC status, chain ID and CORS preflight check.
+- [ ] Live Adena extension verification.
+- [ ] Mainnet package deployment and deployed-realm query verification.
 - [x] Local gnodev transaction lifecycle (deploy, seed, set publisher, submit, lock, stats, finalize, leaderboard; negative duplicate/freeze/missing-stats cases).
-- [ ] Onyx testnet lifecycle and authorization rehearsal.
-- [ ] Mainnet realm deployment and real end-to-end transaction.
+- [ ] Mainnet manager/operator transaction lifecycle.
 - [ ] Transaction explorer links and demo video.
 
 ## Boundary
-The app is a source prototype. Mock wallet/RPC tests do not prove live chain compatibility or deployment.
+Mock wallet/RPC tests and local devnet transactions do not prove live chain compatibility or mainnet deployment.
