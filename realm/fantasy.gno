@@ -90,7 +90,7 @@ func assertPublisher(cur realm) {
 func SetResultsPublisher(cur realm, publisher address) {
 	assertAdmin(cur)
 	if matchweekLocked || matchweekFinalized { panic("results publisher cannot change after matchweek lock") }
-	if publisher == "" { panic("publisher address required") }
+	if !publisher.IsValid() { panic("valid publisher address required") }
 	resultsPublisher = publisher
 }
 
