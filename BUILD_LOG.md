@@ -1,0 +1,29 @@
+# Build log
+
+## 2026-12-14 — Initial build and contract
+- Fresh fantasy football manager MVP; no reuse of Verse8 implementation.
+- Scope: one competition, one matchweek, 11-player XI, 100.0-credit budget, 1 GK / 3–5 DEF / 2–5 MID / 1–3 FWD.
+- Implemented stateful Gno realm, first-caller admin, admin-managed catalogue, immutable squad submission, publisher permissions, matchweek lock, raw-stat validation, deterministic fantasy scoring and finalized leaderboard.
+- Added Gno tests for squad validation, scoring, stats bounds and leaderboard ordering. Tests are source-only and have not been executed with official Gno toolchain.
+
+## 2026-12-14 — Frontend prototype
+- Built responsive player pool, position filters, search, budget tracking, formation validation, pitch lineup, scoring rules and leaderboard view.
+- Added 24-player 2026/27 FPL seed subset. It is a fixed snapshot, not a live data feed.
+- Added Adena connect/account display, signed SubmitSquad call path and qeval RPC read adapter.
+- Added primitive string realm query helpers for player catalogue, matchweek state and manager squad.
+- Mocked wallet/RPC browser tests passed in the authoring environment. This does not prove real Adena extension compatibility, live RPC response shape or a successful on-chain transaction.
+
+## Release gates — NOT YET COMPLETE
+- [ ] Official Gno formatter/linter/compiler/test suite.
+- [ ] Local devnet lifecycle and authorization tests.
+- [ ] Onyx testnet rehearsal.
+- [ ] Real Adena extension and live RPC integration.
+- [ ] Mainnet deployment to gnoland-1.
+- [ ] Public realm URL and transaction evidence.
+- [ ] Live demo video and DoraHacks submission.
+
+## Known trust assumption
+The designated results publisher supplies real-world match statistics. The realm validates bounds and computes points but cannot independently verify football events. Corrections after stats submission are unsupported in this MVP.
+
+## Environment limitation
+The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and outbound downloads were unavailable. Do not treat source tests as passed until run with the official toolchain.
