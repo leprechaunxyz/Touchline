@@ -1,6 +1,6 @@
 # Touchline integration contract
 
-This document describes the intended frontend/realm interface and records prototype gaps.
+This document describes the implemented source interface and the checks still required before live use.
 
 ## Networks
 | Environment | Chain ID | RPC |
@@ -9,7 +9,7 @@ This document describes the intended frontend/realm interface and records protot
 | Onyx testnet | `onyx-1` | `https://rpc.onyx.testnets.gno.land:443` |
 
 ## Realm path
-Current local module path: `gno.land/r/demo/fantasy`. Replace with deployer's address namespace before deployment and update frontend config.
+The source currently uses `gno.land/r/demo/fantasy`. Replace this with the deployer's address namespace before deployment and update `web/config.js` to match exactly.
 
 ## Transactions
 | Function | Caller | User arguments |
@@ -24,23 +24,32 @@ Current local module path: `gno.land/r/demo/fantasy`. Replace with deployer's ad
 
 MatchStats fields: Minutes (0–130), Goals (0–10), Assists (0–10), CleanSheets (0–1, requires 60+ minutes), Saves (0–50, goalkeeper only), YellowCards (0–2), RedCards (0–1), OwnGoals (0–3). Events require at least one minute played. Every selected player needs a record; non-appearances use all-zero stats. Corrections are unsupported.
 
-## Read queries currently implemented in realm
-- `PlayerCount()`, `GetPlayer(id)`
-- `ManagerCount()`, `ManagerAt(index)`, `GetSquad(manager)`
-- `GetStanding(rank)`, `GetStandingSummary(rank)`, `GetLeaderboardSummary()`
-- `IsMatchweekLocked()`, `IsMatchweekFinalized()`
+## Read queries used by the frontend
+All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at `V.value`.
 
-Frontend integration expects primitive-string wrappers for qeval JSON. These wrappers must be verified against the final deployed realm before disabling demo mode.
+| Expression | Return value |
+|---|---|
+| `PlayerCountSummary()` | decimal player count |
+| `GetMatchweekStatus()` | `OPEN`, `LOCKED`, or `FINALIZED` |
+| `GetPlayerSummary(id)` | `id|name|club|position|priceUnits|points` |
+| `GetManagerSquadSummary("g1...")` | comma-separated IDs, then `|`, then score; `NONE` if absent |
+| `GetLeaderboardSummary()` | semicolon-separated `rank|manager|score` rows; finalization required |
+
+The underlying realm also exposes typed queries: `PlayerCount()`, `GetPlayer(id)`, `ManagerCount()`, `ManagerAt(index)`, `GetSquad(manager)`, `GetStanding(rank)`, `GetStandingSummary(rank)`, `IsMatchweekLocked()`, and `IsMatchweekFinalized()`.
+
+The frontend's ABCI response envelope and Amino decoding must be checked against a real RPC response before demo mode is disabled. The documented qeval JSON payload is an array of TypedValue objects; a mocked RPC test is not proof of transport compatibility.
 
 ## Acceptance criteria
 - [x] Adena connect/account display (mock-provider tested).
 - [x] Client-side squad validation; realm remains authoritative.
 - [x] 11 integer arguments for signed SubmitSquad call (mock-provider tested).
 - [x] Mock RPC read path for catalogue, manager squad, matchweek status and standings.
+- [ ] Official Gno format, lint, compile and realm tests.
 - [ ] Live Adena extension verification.
-- [ ] Live RPC compatibility and deployed realm verification.
-- [ ] Transaction explorer links and transaction history.
-- [ ] Full end-to-end on-chain test.
+- [ ] Live RPC envelope and qeval argument verification.
+- [ ] Onyx testnet lifecycle and authorization rehearsal.
+- [ ] Mainnet realm deployment and real end-to-end transaction.
+- [ ] Transaction explorer links and demo video.
 
 ## Boundary
 The app is a source prototype. Mock wallet/RPC tests do not prove live chain compatibility or deployment.
