@@ -4,6 +4,6 @@
   "version": "0.1.0",
   "description": "Touchline fantasy football frontend static checks",
   "scripts": {
-    "check": "node --check web/app.js && node --check web/config.js && node scripts/check-data.mjs"
+    "check": "node --check web/app.js && node --check web/operator.js && node --check web/config.js && node scripts/check-data.mjs"
   }
 }
