@@ -11,7 +11,8 @@ Touchline is a single-matchweek fantasy football competition prototype. Managers
 - Publisher submits bounded raw match statistics; the realm computes fantasy points from the scoring table below.
 - Finalization is blocked until every player selected by every submitted squad has a statistics record.
 - Final squad totals are persisted in the realm; leaderboard rows sort by score descending, with earlier squad submission breaking ties.
-- Responsive frontend with player filtering/search, budget and formation validation, pitch view, full scoring-rules view, Adena wallet connection, signed squad submission and realm-backed reads (mock-tested).
+- Responsive manager frontend with player filtering/search, budget and formation validation, pitch view, scoring rules, Adena wallet connection, signed squad submission and realm-backed reads.
+- Separate operator console for batched player seeding, publisher configuration, matchweek lock, per-player raw-stat entry and finalization. All privileged actions remain realm-authorized.
 
 ## Current status — important
 
