@@ -43,7 +43,7 @@ All calls use `vm/qeval_json` and expect a JSON object with `results[0]` contain
 
 The underlying realm also exposes typed queries: `PlayerCount()`, `GetPlayer(id)`, `ManagerCount()`, `ManagerAt(index)`, `GetSquad(manager)`, `GetStanding(rank)`, `GetStandingSummary(rank)`, `IsMatchweekLocked()`, and `IsMatchweekFinalized()`.
 
-The frontend reads the module result from `result.response.ResponseBase.Data` and checks `result.response.ResponseBase.Error` because ABCI application errors may be returned inside an HTTP 200 response. The documented qeval JSON payload is an array of TypedValue objects; a mocked RPC test is not proof of transport compatibility. Confirm both fields against a real target-network response before demo mode is disabled.
+The frontend reads the module result from `result.response.ResponseBase.Data` and checks `result.response.ResponseBase.Error` because ABCI application errors may be returned inside an HTTP 200 response. The qeval JSON payload is an object with a `results` array of TypedValue objects. The local devnet smoke test verifies `ResponseBase.Data`, `ResponseBase.Error`, base64 decoding, `results[0].V.value` and the manager-address expression. Public RPC/CORS and target-network behavior still need verification.
 
 ## Acceptance criteria
 - [x] Adena connect/account display (mock-provider tested).
@@ -51,9 +51,9 @@ The frontend reads the module result from `result.response.ResponseBase.Data` an
 - [x] 11 integer arguments for signed SubmitSquad call (mock-provider tested).
 - [x] Mock RPC read path for catalogue, manager squad, matchweek status and standings.
 - [x] Official Gno v1.8.1 format check, lint and all 32 realm tests pass in GitHub Actions.
-- [ ] Local devnet lifecycle and deployed-realm behavior.
 - [ ] Live Adena extension verification.
-- [ ] Live RPC envelope and qeval argument verification.
+- [x] Local RPC envelope and qeval argument verification.
+- [ ] Public RPC/CORS and target-network query verification.
 - [x] Local gnodev transaction lifecycle (deploy, seed, set publisher, submit, lock, stats, finalize, leaderboard; negative duplicate/freeze/missing-stats cases).
 - [ ] Onyx testnet lifecycle and authorization rehearsal.
 - [ ] Mainnet realm deployment and real end-to-end transaction.
