@@ -56,7 +56,7 @@ Run the repeatable frontend and seed-data checks from the repository root:
 npm run check
 ```
 
-GitHub Actions runs the same checks on pushes and pull requests. This workflow does not compile or test Gno; those gates still require the official Gno toolchain.
+GitHub Actions runs frontend/static checks and a separate official Gno workflow that installs the Gno toolchain, checks formatting, lints and runs realm tests on pushes and pull requests. A workflow being configured is not evidence that its latest run passed; inspect the Actions checks before release.
 
 
 Install the official Gno toolchain using the [getting started guide](https://docs.gno.land/builders/getting-started/). From `realm/`, run:
