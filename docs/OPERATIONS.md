@@ -23,7 +23,7 @@ The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`.
 
 ## 4. Lock and enter results
 1. Admin calls `LockMatchweek`.
-2. Publisher calls `SetPlayerStats(playerID, stats)` once for every player selected by any submitted squad.
+2. Publisher calls `SetPlayerStatsRaw` from the operator console (or `SetPlayerStats(playerID, stats)` from a compatible client) once for every player selected by any submitted squad.
 3. Non-appearing players need an explicit all-zero stats record.
 4. Inspect `GetPlayer(id)` before finalization.
 5. Corrections are not supported in this MVP; do not silently overwrite a submitted record.
@@ -38,4 +38,4 @@ The local gnodev lifecycle smoke test is automated at `scripts/devnet-smoke.sh`.
 - The package deployer becomes admin permanently during `init(cur realm)`.
 - Never share wallet mnemonic or private key.
 - Publisher is trusted for real-world statistics; Gno validates and computes but cannot verify match events.
-- Do not advertise local prototype interactions as signed transactions.
+- Distinguish CI local-devnet transactions from browser-wallet activity. Do not advertise the browser prototype as live Adena-signed until tested with the extension and target network.
