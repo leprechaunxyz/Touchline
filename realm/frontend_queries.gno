@@ -10,9 +10,9 @@ func PlayerCountSummary() string {
 	return strconv.Itoa(len(players))
 }
 
-func PlayerIDAt(index int) int {
+func PlayerIDAt(index int) string {
 	if index < 0 || index >= len(playerOrder) { panic("player index out of range") }
-	return playerOrder[index]
+	return strconv.Itoa(playerOrder[index])
 }
 
 func GetMatchweekStatus() string {
