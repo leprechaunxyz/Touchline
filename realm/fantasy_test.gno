@@ -109,3 +109,11 @@ func TestPlayerIDAtUsesCatalogueOrder(cur realm, t *testing.T) {
 		t.Fatal("player index did not preserve catalogue order")
 	}
 }
+
+func TestCatalogueFieldRejectsReservedDelimiters(cur realm, t *testing.T) {
+	if validCatalogueField("Valid Name") != true { t.Fatal("expected valid catalogue field") }
+	if validCatalogueField("Name|WithPipe") { t.Fatal("pipe delimiter must be rejected") }
+	if validCatalogueField("Name;WithSemicolon") { t.Fatal("row delimiter must be rejected") }
+	if validCatalogueField("Name\nWithNewline") { t.Fatal("newline must be rejected") }
+	if validCatalogueField("Name\rWithCarriageReturn") { t.Fatal("carriage return must be rejected") }
+}
