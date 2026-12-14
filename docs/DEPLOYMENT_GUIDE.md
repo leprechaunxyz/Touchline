@@ -56,7 +56,7 @@ gnokey maketx addpkg \
   <local-key-name>
 ```
 
-Use `-chainid gnoland-1` and `-remote https://rpc.gno.land:443` for mainnet. If the package upload exceeds the gas limit, use the official `gnokey` simulation option to size gas before broadcasting.
+Use `-chainid gnoland-1` and `-remote https://rpc.gno.land:443` for mainnet. Before broadcasting, run the same `addpkg` command with `-simulate only` to estimate gas and storage deposit without submitting a transaction. Use the recommended `gas-wanted` and `gas-fee` from the simulation in the broadcast command.
 
 You can also deploy through the Gno Playground with a browser wallet such as Adena; see the official [Gno deployment guide](https://docs.gno.land/builders/getting-started/).
 
