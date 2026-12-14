@@ -84,7 +84,7 @@ query() {
     cat "$LOG"
     return 1
   fi
-  printf '%s\\n' "$output"
+  printf '%s\n' "$output"
 }
 expect_query() {
   local expression="$1" expected="$2" output
