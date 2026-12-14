@@ -34,3 +34,14 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 - Added a GitHub Actions workflow for the frontend checks. The workflow file is committed, but no completed Actions run is visible yet; CI is not claimed as passing.
 - Updated the RPC adapter to inspect `response.ResponseBase.Error` as well as top-level JSON-RPC errors. Gno documentation confirms ABCI application errors can arrive inside HTTP 200 responses.
 - No Gno toolchain or live RPC execution is available in this environment. All on-chain release gates remain open.
+
+
+## 2026-12-14 — Deployment identity, query correctness and catalogue hardening
+- Replaced public first-caller admin initialization with deployer-captured ownership in `init(cur realm)`, following the current Gno realm initialization guidance.
+- Removed the ineffective `cur.IsCurrent()` self-check from crossing functions; retained `cur.Previous().IsUserCall()` to enforce direct wallet calls for manager/admin/publisher actions.
+- Corrected the frontend's manager-squad qeval expression to cast the bech32 string to Gno's native `address` type.
+- Added deterministic player insertion order and a compact one-call catalogue summary; frontend no longer assumes player IDs are contiguous or issues one RPC request per player.
+- Reconciled pre-connection draft selections against the realm catalogue when a wallet connects; existing on-chain squads are loaded as authoritative.
+- Added delimiter validation for catalogue text and a regression test so pipe/semicolon/newline characters cannot corrupt the compact query encoding.
+- Updated README, integration specification, operator runbook and release checklist to reflect the deployer-admin model and the new query contract.
+- These are source changes reviewed against current documentation. Official Gno compilation/tests and live RPC/Adena execution remain unverified.
