@@ -81,7 +81,7 @@ func canAdmin(caller address, directUserCall bool) bool {
 }
 
 func canPublish(caller address, directUserCall bool) bool {
-	return directUserCall && (caller == admin || caller == resultsPublisher)
+	return directUserCall && ((admin != "" && caller == admin) || (resultsPublisher != "" && caller == resultsPublisher))
 }
 
 func assertAdmin(cur realm) {
