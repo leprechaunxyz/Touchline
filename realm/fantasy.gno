@@ -77,12 +77,12 @@ func validCatalogueField(value string) bool {
 }
 
 func assertAdmin(cur realm) {
-	if !cur.IsCurrent() || !cur.Previous().IsUserCall() { panic("admin action must be called directly by a wallet") }
+	if !cur.Previous().IsUserCall() { panic("admin action must be called directly by a wallet") }
 	if admin == "" || cur.Previous().Address() != admin { panic("admin only") }
 }
 
 func assertPublisher(cur realm) {
-	if !cur.IsCurrent() || !cur.Previous().IsUserCall() { panic("publisher action must be called directly by a wallet") }
+	if !cur.Previous().IsUserCall() { panic("publisher action must be called directly by a wallet") }
 	caller := cur.Previous().Address()
 	if caller != admin && caller != resultsPublisher { panic("results publisher only") }
 }
