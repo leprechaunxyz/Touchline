@@ -72,6 +72,10 @@ func init(cur realm) {
 	playerStatsSet = make(map[int]bool)
 }
 
+func validCatalogueField(value string) bool {
+	return value != "" && !strings.Contains(value, "|") && !strings.Contains(value, ";") && !strings.Contains(value, "\n") && !strings.Contains(value, "\r")
+}
+
 func assertAdmin(cur realm) {
 	if !cur.IsCurrent() || !cur.Previous().IsUserCall() { panic("admin action must be called directly by a wallet") }
 	if admin == "" || cur.Previous().Address() != admin { panic("admin only") }
@@ -93,7 +97,7 @@ func SetResultsPublisher(cur realm, publisher address) {
 func AddPlayer(cur realm, id int, name string, club string, position Position, price int) {
 	assertAdmin(cur)
 	if matchweekLocked || matchweekFinalized || squadSubmissionStarted { panic("player catalogue is locked after the first squad submission") }
-	if id <= 0 || name == "" || club == "" || strings.Contains(name, "|") || strings.Contains(club, "|") || strings.Contains(name, ";") || strings.Contains(club, ";") || strings.Contains(name, "\n") || strings.Contains(club, "\n") || price <= 0 || price > 200 { panic("invalid player data") }
+	if id <= 0 || !validCatalogueField(name) || !validCatalogueField(club) || price <= 0 || price > 200 { panic("invalid player data") }
 	if position != Goalkeeper && position != Defender && position != Midfielder && position != Forward { panic("invalid player position") }
 	if _, exists := players[id]; exists { panic("player id already exists") }
 	players[id] = Player{ID:id, Name:name, Club:club, Position:position, Price:price}
