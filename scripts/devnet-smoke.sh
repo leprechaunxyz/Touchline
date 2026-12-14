@@ -29,6 +29,9 @@ sed -i 's#^module = ".*"#module = "gno.land/r/demo/fantasy"#' "$SMOKE_REALM/gnom
   echo $! > "$PID_FILE"
 )
 NODE_PID="$(cat "$PID_FILE")"
+echo "Smoke realm module:"
+cat "$SMOKE_REALM/gnomod.toml"
+echo "gnodev PID: $NODE_PID"
 cleanup() { kill "$NODE_PID" 2>/dev/null || true; }
 trap cleanup EXIT
 
@@ -55,7 +58,17 @@ expect_fail() {
   fi
 }
 
-query() { gnokey query vm/qeval -data "$PKG.$1" -remote "$RPC"; }
+query() {
+  local output
+  if ! output="$(gnokey query vm/qeval -data "$PKG.$1" -remote "$RPC" 2>&1)"; then
+    echo "Realm query failed: $PKG.$1"
+    echo "$output"
+    echo "--- gnodev startup log ---"
+    cat "$LOG"
+    return 1
+  fi
+  printf '%s\\n' "$output"
+}
 expect_query() {
   local expression="$1" expected="$2" output
   output="$(query "$expression")"
