@@ -126,3 +126,12 @@ func TestPublisherAddressValidation(cur realm, t *testing.T) {
 		t.Fatal("empty publisher address must be rejected")
 	}
 }
+
+func TestPlayerStatsStatusSummary(cur realm, t *testing.T) {
+	players = make(map[int]Player)
+	playerStatsSet = make(map[int]bool)
+	players[17] = Player{ID:17,Name:"Test Player",Club:"Club",Position:Forward,Price:100}
+	if GetPlayerStatsStatusSummary(17) != "PENDING" { t.Fatal("expected pending status") }
+	playerStatsSet[17] = true
+	if GetPlayerStatsStatusSummary(17) != "SET" { t.Fatal("expected set status") }
+}
