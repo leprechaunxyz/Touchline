@@ -19,6 +19,7 @@ The source currently uses `gno.land/r/demo/fantasy`. Replace this with the deplo
 | `SubmitSquad` | manager | 11 integer player IDs |
 | `LockMatchweek` | admin | none |
 | `SetPlayerStats` | publisher/admin | player ID, MatchStats |
+| `SetPlayerStatsRaw` | publisher/admin | player ID and eight scalar stats fields |
 | `FinalizeMatchweek` | publisher/admin | none |
 
 MatchStats fields: Minutes (0–130), Goals (0–10), Assists (0–10), CleanSheets (0–1, requires 60+ minutes), Saves (0–50, goalkeeper only), YellowCards (0–2), RedCards (0–1), OwnGoals (0–3). Events require at least one minute played. Every selected player needs a record; non-appearances use all-zero stats. Corrections are unsupported.
@@ -29,6 +30,10 @@ All calls use `vm/qeval_json` and expect one Amino TypedValue whose string is at
 | Expression | Return value |
 |---|---|
 | `PlayerCountSummary()` | decimal player count |
+| `GetAdminSummary()` | deployer/admin address |
+| `GetResultsPublisherSummary()` | configured publisher address, or empty string |
+| `ManagerCountSummary()` | decimal submitted-squad count |
+| `GetPlayerStatsStatusSummary(id)` | `SET` or `PENDING` |
 | `GetMatchweekStatus()` | `OPEN`, `LOCKED`, or `FINALIZED` |
 | `PlayerIDAt(index)` | decimal player ID as a string, in catalogue insertion order |
 | `GetPlayerCatalogueSummary()` | semicolon-separated player rows; each row is `id|name|club|position|priceUnits|points` |
