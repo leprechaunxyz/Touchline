@@ -4,6 +4,7 @@ const CHAIN="onyx-1";
 let walletAddress="";
 let deploymentPath="";
 let deploying=false;
+let deploymentSubmitted=false;
 
 function setStatus(message,error=false){const el=$("#status");el.textContent=message;el.classList.toggle("error",error)}
 function encodeBase64(value){const bytes=new TextEncoder().encode(value);let binary="";bytes.forEach(byte=>binary+=String.fromCharCode(byte));return btoa(binary)}
@@ -20,7 +21,7 @@ async function queryRealm(expression){
   if(typeof value!=="string")throw new Error("Unexpected qeval_json response");
   return value;
 }
-function updateDeployButton(){ $("#deployButton").disabled=!walletAddress||deploying; }
+function updateDeployButton(){ $("#deployButton").disabled=!walletAddress||deploying||deploymentSubmitted; }
 async function connectWallet(){
   if(!window.adena){setStatus("Adena was not detected. Install and unlock the Gno wallet extension.",true);window.open("https://adena.app/","_blank","noopener");return}
   try{
@@ -34,7 +35,26 @@ async function connectWallet(){
     deploymentPath="gno.land/r/"+walletAddress+"/fantasy";
     $("#walletAddress").textContent=walletAddress;
     $("#realmPath").textContent=deploymentPath;
-    setStatus("Connected. Review the permanent-admin warning, then deploy to Onyx.");
+    setStatus("Connected. Checking whether this wallet namespace already contains a Touchline realm…");
+    try{
+      const [existingAdmin,existingStatus]=await Promise.all([
+        queryRealm(deploymentPath+".GetAdminSummary()"),
+        queryRealm(deploymentPath+".GetMatchweekStatus()")
+      ]);
+      if(existingAdmin===walletAddress){
+        deploymentSubmitted=true;
+        $("#verification").hidden=false;
+        $("#verification").textContent="Existing Onyx deployment verified\nAdmin: "+existingAdmin+"\nRealm: "+deploymentPath+"\nInitial state: "+existingStatus;
+        setStatus("This wallet already owns the deployed Touchline realm. Deployment is disabled.");
+      }else if(existingAdmin){
+        deploymentSubmitted=true;
+        setStatus("This realm path is already initialized by a different admin ("+existingAdmin+"). Do not attempt another deployment.",true);
+      }else{
+        setStatus("Connected. Review the permanent-admin warning, then deploy to Onyx.");
+      }
+    }catch(_error){
+      setStatus("Connected. No readable Touchline realm was found at this wallet path. Review the permanent-admin warning, then deploy to Onyx.");
+    }
     updateDeployButton();
   }catch(error){setStatus(error.message||"Wallet connection failed",true)}
 }
@@ -61,6 +81,7 @@ async function deployRealm(){
       memo:"Touchline Onyx realm deployment",
       networkInfo:{chainId:CHAIN,rpcUrl:RPC}
     }));
+    deploymentSubmitted=true;updateDeployButton();
     setStatus("Deployment transaction executed. Verifying realm ownership and initial state…");
     const [admin,status]=await Promise.all([
       queryRealm(deploymentPath+".GetAdminSummary()"),
@@ -69,7 +90,7 @@ async function deployRealm(){
     if(admin!==walletAddress)throw new Error("Deployed realm admin mismatch. Expected "+walletAddress+", got "+admin);
     if(status!=="OPEN")throw new Error("Realm deployed, but initial matchweek status is "+status);
     $("#verification").hidden=false;
-    $("#verification").innerHTML="<strong>Onyx deployment verified</strong><p>Admin: "+admin+"</p><p>Realm: "+deploymentPath+"</p><p>Initial state: "+status+"</p><p>Transaction: "+(result?.data?.hash||"confirmed")+"</p>";
+    $("#verification").textContent="Onyx deployment verified\nAdmin: "+admin+"\nRealm: "+deploymentPath+"\nInitial state: "+status+"\nTransaction: "+(result?.data?.hash||"confirmed");
     setStatus("Realm deployed and verified. The manager frontend remains in demo mode until the full Onyx lifecycle is rehearsed.");
     $("#deployButton").disabled=true;
   }catch(error){setStatus(error.message||"Deployment failed",true)}
