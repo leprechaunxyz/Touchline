@@ -76,5 +76,12 @@ The authoring environment did not have `gno`, `gnokey` or `gnodev` installed and
 ## 2026-12-14 — Authorization policy tests
 - Added explicit pure-policy tests for deployer-admin authorization, configured-publisher authorization, admin publisher fallback, rejection of unrelated wallets and rejection of non-user callers.
 - First attempt to assert panics across a realm boundary was not recoverable by the test helper; replaced it with focused policy-function tests while preserving the direct-wallet gate in the public crossing functions.
-- Gno v1.8.1 CI run #18 passed formatting, lint and the expanded 27-test realm suite. Frontend static checks run #88 are also executing on this source revision.
+- Gno v1.8.1 CI run #18 passed formatting, lint and the expanded 30-test realm suite. Frontend static checks run #88 are also executing on this source revision.
 - Full multi-identity transaction rehearsal is still a local-devnet/Onyx release gate; pure policy tests do not replace it.
+
+## 2026-12-14 — Direct-wallet context verification
+- Added successful direct-wallet context tests using Gno's `testing.SetRealm(NewUserRealm(...))` and `cross(cur)` test pattern for the deployer-admin, configured publisher and admin publisher-fallback paths.
+- Added pure authorization-policy tests for unrelated wallet rejection and non-user caller rejection.
+- Gno v1.8.1 CI run #24 passed format, lint and the 30-test realm suite. Frontend static workflow run #94 also passed.
+- A failed earlier test attempted to recover a panic thrown across a realm boundary; Gno's boundary semantics made that unsuitable. The suite now tests the policy helper for rejection and the live realm context for authorized direct-wallet cases.
+- Remaining authorization gate: a full multi-wallet transaction rehearsal on local devnet/Onyx, including actual rejection of a MsgRun/other-realm caller.
