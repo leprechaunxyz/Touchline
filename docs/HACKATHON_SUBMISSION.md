@@ -20,14 +20,14 @@ The authorised results publisher is trusted to report real-world football statis
 
 ## Current preview status
 
-The public manager/operator frontend is deployed at [Touchline on GitHub Pages](https://leprechaunxyz.github.io/Touchline/). The Onyx deployment helper is also published at [Deploy realm](https://leprechaunxyz.github.io/Touchline/deploy.html). The Vercel preview remains SSO-protected. The app remains in `demoMode: true`; the realm is not yet deployed to Onyx or mainnet, and the wallet-signed live competition flow remains a release gate. Do not present this preview as a live on-chain competition until the deployment and wallet rehearsal are complete.
+The public manager/operator frontend is deployed at [Touchline on GitHub Pages](https://leprechaunxyz.github.io/Touchline/). The mainnet deployment helper is published at [Deploy realm](https://leprechaunxyz.github.io/Touchline/deploy.html). The app remains in `demoMode: true`; the realm is not yet deployed to Gno mainnet, and the wallet-signed live competition flow remains a release gate. Do not present this preview as a live on-chain competition until mainnet deployment and lifecycle verification are complete.
 
 ## Demo walkthrough
-1. Deploy the realm from the intended admin wallet; `init(cur realm)` records the deployer as admin.
+1. Deploy the realm to Gno mainnet from the intended admin wallet; `init(cur realm)` records the deployer as admin.
 2. Open the separate operator console and connect the deployer wallet.
-3. Seed the 24-player snapshot in four-player wallet-approved batches.
+3. Seed the verified matchweek player pool in four-player wallet-approved batches.
 4. Configure the results-publisher wallet and verify its address on-chain.
-5. Open the manager app, connect Adena and build an 11-player 4–4–2 under budget.
+5. Open the manager app, connect Adena and build an 11-player squad under budget.
 6. Submit a squad and show wallet approval, transaction reference and realm-backed squad reload.
 7. Close registration and lock the matchweek from the operator console.
 8. Connect the publisher wallet, enter raw stats (including zero-stat non-appearances), and show duplicate-entry protection.
@@ -44,10 +44,13 @@ The public manager/operator frontend is deployed at [Touchline on GitHub Pages](
 
 ## Eligibility / release gate
 - [x] Official Gno v1.8.1 formatter/linter checks and 32 realm tests pass in CI.
-- [ ] Operator console batch seeding, role gating, raw stats and finalization pass on Onyx.
 - [x] Local devnet transaction lifecycle passes in CI.
-- [ ] Adena and live RPC adapter verified.
-- [ ] Mainnet realm deployed under intended deployer namespace.
+- [ ] Mainnet package deployment simulated for gas and storage deposit.
+- [ ] Intended admin wallet signs mainnet deployment.
+- [ ] Mainnet realm admin, status and read queries verified.
+- [ ] Adena manager/operator calls verified against mainnet.
+- [ ] Matchweek player pool independently verified and seeded.
+- [ ] Mainnet lifecycle: squad submission → lock → stats → finalize → leaderboard.
 - [ ] Mainnet URL and transaction evidence captured.
 - [x] Public repository created and source files committed.
 - [ ] Demo video shows live deployed realm, not mocks.
