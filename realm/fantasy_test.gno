@@ -2,10 +2,20 @@ package fantasy
 
 import "testing"
 
-func seedValidPlayers() {
+func resetTestState() {
 	players = make(map[int]Player)
+	playerOrder = []int{}
+	squads = make(map[address]Squad)
+	managerOrder = []address{}
+	playerStatsSet = make(map[int]bool)
+	resultsPublisher = ""
 	matchweekLocked = false
 	matchweekFinalized = false
+	squadSubmissionStarted = false
+}
+
+func seedValidPlayers() {
+	resetTestState()
 	players[1] = Player{ID:1,Name:"Keeper",Club:"Club A",Position:Goalkeeper,Price:80}
 	players[2] = Player{ID:2,Name:"Defender 1",Club:"Club A",Position:Defender,Price:80}
 	players[3] = Player{ID:3,Name:"Defender 2",Club:"Club B",Position:Defender,Price:80}
@@ -17,6 +27,7 @@ func seedValidPlayers() {
 	players[9] = Player{ID:9,Name:"Forward 1",Club:"Club A",Position:Forward,Price:100}
 	players[10] = Player{ID:10,Name:"Forward 2",Club:"Club B",Position:Forward,Price:100}
 	players[11] = Player{ID:11,Name:"Forward 3",Club:"Club C",Position:Forward,Price:80}
+	for id := 1; id <= 11; id++ { playerOrder = append(playerOrder, id) }
 }
 
 func TestValidateSquadAcceptsValidFormation(cur realm,t *testing.T) {
@@ -65,6 +76,7 @@ func TestScoringClampsNegativeScore(cur realm,t *testing.T) {
 	if got!=0 { t.Fatalf("expected zero floor, got %d",got) }
 }
 func TestLeaderboardOrdersByScoreThenSubmission(cur realm,t *testing.T) {
+	resetTestState()
 	managerOrder=[]address{"g1alice","g1bob","g1carol"}
 	squads=make(map[address]Squad)
 	squads["g1alice"]=Squad{Manager:"g1alice",Score:42,Submitted:true}
@@ -104,6 +116,7 @@ func TestScoringGoalkeeperSaveRemainder(cur realm,t *testing.T) {
 }
 
 func TestPlayerIDAtUsesCatalogueOrder(cur realm, t *testing.T) {
+	resetTestState()
 	playerOrder = []int{42, 7}
 	if PlayerIDAt(0) != "42" || PlayerIDAt(1) != "7" {
 		t.Fatal("player index did not preserve catalogue order")
@@ -128,6 +141,7 @@ func TestPublisherAddressValidation(cur realm, t *testing.T) {
 }
 
 func TestPlayerStatsStatusSummary(cur realm, t *testing.T) {
+	resetTestState()
 	players = make(map[int]Player)
 	playerStatsSet = make(map[int]bool)
 	players[17] = Player{ID:17,Name:"Test Player",Club:"Club",Position:Forward,Price:100}
