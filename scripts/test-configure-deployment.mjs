@@ -29,29 +29,26 @@ try {
     if (result.status !== 0) throw new Error(result.stderr || result.stdout || "configuration helper failed");
   };
 
-  run(address, "onyx", "prepare");
+  run(address, "mainnet", "prepare");
   let moduleText = fs.readFileSync(path.join(temp, "realm/gnomod.toml"), "utf8");
   let config = fs.readFileSync(path.join(temp, "web/config.js"), "utf8");
   assert.match(moduleText, new RegExp("gno.land/r/" + address + "/fantasy"));
-  assert.match(config, /chainId: 'onyx-1'/);
-  assert.match(config, /rpcUrl: 'https:\/\/rpc\.onyx\.testnets\.gno\.land:443'/);
-  assert.match(config, /demoMode: true/);
-  for (const page of ["index.html", "operator.html"]) {
-    const html = fs.readFileSync(path.join(temp, "web", page), "utf8");
-    assert.match(html, /gnoconnect:chainid" content="onyx-1"/);
-    assert.match(html, /gnoconnect:rpc" content="https:\/\/rpc\.onyx\.testnets\.gno\.land:443"/);
-  }
-
-  run(address, "onyx", "activate");
-  config = fs.readFileSync(path.join(temp, "web/config.js"), "utf8");
-  assert.match(config, /demoMode: false/);
-
-  run(address, "mainnet", "prepare");
-  config = fs.readFileSync(path.join(temp, "web/config.js"), "utf8");
   assert.match(config, /chainId: 'gnoland-1'/);
   assert.match(config, /rpcUrl: 'https:\/\/rpc\.gno\.land:443'/);
   assert.match(config, /demoMode: true/);
-  console.log("Deployment configuration tests passed: Onyx/mainnet, namespace, GnoConnect metadata and safe activation gate.");
+  for (const page of ["index.html", "operator.html"]) {
+    const html = fs.readFileSync(path.join(temp, "web", page), "utf8");
+    assert.match(html, /gnoconnect:chainid" content="gnoland-1"/);
+    assert.match(html, /gnoconnect:rpc" content="https:\/\/rpc\.gno\.land:443"/);
+  }
+
+  run(address, "mainnet", "activate");
+  config = fs.readFileSync(path.join(temp, "web/config.js"), "utf8");
+  assert.match(config, /demoMode: false/);
+
+  const testnet = spawnSync(process.execPath, [script, address, "onyx", "prepare"], { encoding: "utf8" });
+  assert.notEqual(testnet.status, 0, "non-mainnet deployment targets must be rejected");
+  console.log("Deployment configuration tests passed: mainnet namespace, chain/RPC metadata, safe prepare/activate gate and testnet rejection.");
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });
 }
